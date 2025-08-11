@@ -1,0 +1,161 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Projects\\HrSuite_api\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C3C2D588-67C0-4945-BE02-0FD002F0D0F0}|HrSuite.Api\\HrSuite.Api.csproj|c:\\projects\\hrsuite_api\\hrsuite.api\\areas\\mobile\\controllers\\requestcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C3C2D588-67C0-4945-BE02-0FD002F0D0F0}|HrSuite.Api\\HrSuite.Api.csproj|solutionrelative:hrsuite.api\\areas\\mobile\\controllers\\requestcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B9BF3405-F359-4F51-B108-81D250A42C05}|Domain\\Domain.csproj|c:\\projects\\hrsuite_api\\domain\\request.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B9BF3405-F359-4F51-B108-81D250A42C05}|Domain\\Domain.csproj|solutionrelative:domain\\request.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|c:\\projects\\hrsuite_api\\application\\mobile\\requests\\upsertrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|solutionrelative:application\\mobile\\requests\\upsertrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|c:\\projects\\hrsuite_api\\application\\dtos\\createrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|solutionrelative:application\\dtos\\createrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B9BF3405-F359-4F51-B108-81D250A42C05}|Domain\\Domain.csproj|c:\\projects\\hrsuite_api\\domain\\apilog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B9BF3405-F359-4F51-B108-81D250A42C05}|Domain\\Domain.csproj|solutionrelative:domain\\apilog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13BD569C-FFCD-4AB8-9316-66689A3C1ED9}|Utilities\\Utilities.csproj|c:\\projects\\hrsuite_api\\utilities\\sd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{13BD569C-FFCD-4AB8-9316-66689A3C1ED9}|Utilities\\Utilities.csproj|solutionrelative:utilities\\sd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 15,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:137:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:139:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:138:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:136:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:135:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:133:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:134:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CreateRequestDto.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Application\\DTOs\\CreateRequestDto.cs",
+              "RelativeDocumentMoniker": "Application\\DTOs\\CreateRequestDto.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\Application\\DTOs\\CreateRequestDto.cs",
+              "RelativeToolTip": "Application\\DTOs\\CreateRequestDto.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAwBAAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-10T09:30:12.993Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Request.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Domain\\Request.cs",
+              "RelativeDocumentMoniker": "Domain\\Request.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\Domain\\Request.cs",
+              "RelativeToolTip": "Domain\\Request.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAD4vxMAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-10T09:33:19.917Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "APILog.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Domain\\APILog.cs",
+              "RelativeDocumentMoniker": "Domain\\APILog.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\Domain\\APILog.cs",
+              "RelativeToolTip": "Domain\\APILog.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-10T06:37:46.055Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "UpsertRequest.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Application\\Mobile\\Requests\\UpsertRequest.cs",
+              "RelativeDocumentMoniker": "Application\\Mobile\\Requests\\UpsertRequest.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\Application\\Mobile\\Requests\\UpsertRequest.cs",
+              "RelativeToolTip": "Application\\Mobile\\Requests\\UpsertRequest.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAnwDcAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-10T06:21:50.522Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SD.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Utilities\\SD.cs",
+              "RelativeDocumentMoniker": "Utilities\\SD.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\Utilities\\SD.cs",
+              "RelativeToolTip": "Utilities\\SD.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAYwCUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-09T13:28:20.768Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "RequestController.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\HrSuite.Api\\Areas\\Mobile\\Controllers\\RequestController.cs",
+              "RelativeDocumentMoniker": "HrSuite.Api\\Areas\\Mobile\\Controllers\\RequestController.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\HrSuite.Api\\Areas\\Mobile\\Controllers\\RequestController.cs",
+              "RelativeToolTip": "HrSuite.Api\\Areas\\Mobile\\Controllers\\RequestController.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAgwEAAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-09T12:49:16.48Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
