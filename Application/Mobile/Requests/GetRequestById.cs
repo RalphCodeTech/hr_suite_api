@@ -25,6 +25,11 @@ namespace Application.Mobile.Requests
 
             public async Task<Result<RequestDetailsDto>> Handle(Query request, CancellationToken cancellationToken)
             {
+                string attachment = await _context.RecordsAttachments
+                    .Where(x => x.AttachmentTypeId == SD.AttachmentTypes.AdditionalDocuments.ToString() && x.RecordId == request.Id)
+                    .Select(x => x.FileURL)
+                    .FirstOrDefaultAsync(cancellationToken: cancellationToken);
+
                 var userrequest = await _context.Requests
                                             .Where(x => x.Id == request.Id)
                                             .Include(x => x.Profile)
@@ -42,7 +47,8 @@ namespace Application.Mobile.Requests
                                                 ManagerResponseDate = x.ManagerResponseDate,
                                                 Notes = x.Notes ?? string.Empty,
                                                 ManagerStatus = x.ManagerStatus.Name,
-                                                HrStatus = x.HrStatus.Name
+                                                HrStatus = x.HrStatus.Name,
+                                                DocumentUrl = attachment ?? string.Empty
                                             })
                                             .FirstOrDefaultAsync(cancellationToken: cancellationToken);
 

@@ -36,5 +36,6 @@ namespace Application.DTOs
         public DateTime HrResponseDate { get; set; }
         public DateTime ManagerResponseDate { get; set; }
         public string? Notes { get; set; }
+        public string DocumentUrl { get; set; }
     }
 }

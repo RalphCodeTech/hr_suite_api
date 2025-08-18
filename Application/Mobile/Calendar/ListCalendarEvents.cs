@@ -42,7 +42,7 @@ namespace Application.Mobile.Calendar
 ).Concat(
     from lr in _context.Requests
     join lt in _context.Sys_RequestType on lr.RequestTypeId equals lt.Id
-    where lr.ProfileId == _context.Profiles
+    where lr.HrStatusId == (int)SD.RequestStatus.Accepted && lr.ProfileId == _context.Profiles
         .Where(p => p.AppUserId == request.Id)
         .Select(p => p.Id)
         .FirstOrDefault()
