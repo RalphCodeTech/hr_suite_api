@@ -18,5 +18,12 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
             return HandleResult(await Mediator.Send(new SignIn.Command { SignInDto = signInDto }));
         }
 
+        [AllowAnonymous]
+        [HttpGet("user")]
+        public async Task<IActionResult> User()
+        {
+            return HandleResult(await Mediator.Send(new GetUserBalances.Query { Id = UserId }));
+        }
+
     }
 }

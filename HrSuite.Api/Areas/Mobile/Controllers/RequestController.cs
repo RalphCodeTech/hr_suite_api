@@ -32,6 +32,19 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
         }
 
         [AllowAnonymous]
+        [HttpGet("leaves")]
+        public async Task<IActionResult> GetUserLeaves(int id)
+        {
+            return HandleResult(await Mediator.Send(new GetUserLeaves.Query { Id = id }));
+        }
+
+        [HttpGet("wfh")]
+        public async Task<IActionResult> GetUserWFH(int id)
+        {
+            return HandleResult(await Mediator.Send(new GetUserWFH.Query { Id = id }));
+        }
+
+        [AllowAnonymous]
         [HttpPost("submit")]
         public async Task<IActionResult> SubmitRequest()
         {
@@ -90,6 +103,13 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
                 // Log the exception here
                 return StatusCode(500, "An error occurred while processing the request");
             }
+        }
+
+        [AllowAnonymous]
+        [HttpGet("wfhentity")]
+        public async Task<IActionResult> GetAllowedWFH()
+        {
+            return HandleResult(await Mediator.Send(new GetCorporateWFH.Query { }));
         }
     }
 }
