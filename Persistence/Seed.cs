@@ -23,6 +23,36 @@ namespace Persistence
                 }
             }
 
+            if (!context.CorporateEntities.Any())
+            {
+                using var transaction = context.Database.BeginTransaction();
+                try
+                {
+                    _ = await context.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT [dbo].[CorporateEntities] ON");
+
+                    CorporateEntity entity = new()
+                    {
+                        Name = "CODE Technologies",
+                        ImageUrl = "",
+                        WfhPerWeek = 2,
+                        ExchangeRate = 89500
+                    };
+
+                    context.CorporateEntities.Add(entity);
+                    context.SaveChanges();
+                    await transaction.CommitAsync();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+                finally
+                {
+                    _ = await context.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT [dbo].[CorporateEntities] OFF");
+                }
+            }
+
 
             if (!context.Sys_RequestType.Any())
             {
@@ -118,6 +148,7 @@ namespace Persistence
                     _ = await context.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT [dbo].[Sys_MediaTypes] OFF");
                 }
             }
+
             if (!context.Departments.Any())
             {
                 using var transaction = context.Database.BeginTransaction();
@@ -170,6 +201,36 @@ namespace Persistence
                 finally
                 {
                     _ = await context.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT [dbo].[Sys_AttachmentTypes] OFF");
+                }
+            }
+
+            if (!context.CorporateEntities.Any())
+            {
+                using var transaction = context.Database.BeginTransaction();
+                try
+                {
+                    _ = await context.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT [dbo].[CorporateEntities] ON");
+
+                    CorporateEntity entity = new()
+                    {
+                        Name = "CODE Technologies",
+                        ImageUrl = "",
+                        WfhPerWeek = 2,
+                        ExchangeRate = 89500
+                    };
+
+                    context.CorporateEntities.Add(entity);
+                    context.SaveChanges();
+                    await transaction.CommitAsync();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+                finally
+                {
+                    _ = await context.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT [dbo].[CorporateEntities] OFF");
                 }
             }
         }

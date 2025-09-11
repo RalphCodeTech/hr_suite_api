@@ -26,8 +26,10 @@ namespace Domain
         public int? ManagerId { get; set; }
         public Profile? Manager { get; set; }
 
-        [Column(TypeName = "decimal(3,1)")]
+        [Column(TypeName = "decimal(4,2)")]
         public decimal LeaveBalance { get; set; }
+        [Column(TypeName = "decimal(4,2)")]
+        public decimal SickBalance { get; set; }
         public DateOnly ContractStartDate { get; set; }
         public bool IsHeadOfDepartment { get; set; }
         public DateTime CreateDate { get; set; }

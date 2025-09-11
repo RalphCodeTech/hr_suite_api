@@ -234,7 +234,7 @@ namespace Persistence.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("LeaveBalance")
-                        .HasColumnType("decimal(3,1)");
+                        .HasColumnType("decimal(4,2)");
 
                     b.Property<int?>("ManagerId")
                         .HasColumnType("int");
@@ -248,6 +248,9 @@ namespace Persistence.Migrations
 
                     b.Property<double>("SalaryUSD")
                         .HasColumnType("float");
+
+                    b.Property<decimal>("SickBalance")
+                        .HasColumnType("decimal(4,2)");
 
                     b.Property<string>("UserName")
                         .IsRequired()
