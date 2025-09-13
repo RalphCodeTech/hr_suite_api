@@ -51,7 +51,6 @@ namespace Application.Mobile.Requests
                         ManagerResponseDate = request.requestDto.ManagerResponseDate,
                         Notes = request.requestDto.Notes,
                         RequestTypeId = request.requestDto.RequestTypeId,
-                        WeekNumber = ISOWeek.GetWeekOfYear(request.requestDto.FromDate),
                         IsFromHalfDay = request.requestDto.IsFromHalfDay,
                         IsToHalfDay = request.requestDto.IsToHalfDay,
                     };

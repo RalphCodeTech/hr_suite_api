@@ -33,6 +33,8 @@ namespace Application.Mobile.Payslip
                                                                                LBP = x.SalaryLBP,
                                                                                USD = x.SalaryUSD,
                                                                                Date = x.Date,
+                                                                               Allowences = x.Transportation + x.FamilyAllownces + x.ExpenseLivingConditions,
+                                                                               Expenses = x.IncomeTax + x.NSSF
                                                                            }).ToListAsync(cancellationToken: cancellationToken);
 
                 if (statement == null)

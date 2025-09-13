@@ -361,6 +361,9 @@ namespace Persistence.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<DateTime>("FromDate")
                         .HasColumnType("datetime2");
 
@@ -371,6 +374,9 @@ namespace Persistence.Migrations
                         .HasColumnType("int");
 
                     b.Property<bool>("IsFromHalfDay")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsRecurrent")
                         .HasColumnType("bit");
 
                     b.Property<bool>("IsToHalfDay")
@@ -400,9 +406,6 @@ namespace Persistence.Migrations
                     b.Property<decimal>("TotalDays")
                         .HasColumnType("decimal(3,1)");
 
-                    b.Property<int>("WeekNumber")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
                     b.HasIndex("HrStatusId");
@@ -414,6 +417,27 @@ namespace Persistence.Migrations
                     b.HasIndex("RequestTypeId");
 
                     b.ToTable("Requests");
+                });
+
+            modelBuilder.Entity("Domain.RequestRecurrenceDay", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Day")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RequestId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RequestId");
+
+                    b.ToTable("RequestRecurrenceDays");
                 });
 
             modelBuilder.Entity("Domain.SalaryStatement", b =>
@@ -751,6 +775,17 @@ namespace Persistence.Migrations
                     b.Navigation("RequestType");
                 });
 
+            modelBuilder.Entity("Domain.RequestRecurrenceDay", b =>
+                {
+                    b.HasOne("Domain.Request", "Request")
+                        .WithMany("RequestRecurrenceDays")
+                        .HasForeignKey("RequestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Request");
+                });
+
             modelBuilder.Entity("Domain.SalaryStatement", b =>
                 {
                     b.HasOne("Domain.AppUser", "AppUser")
@@ -818,6 +853,11 @@ namespace Persistence.Migrations
                     b.Navigation("Profile");
 
                     b.Navigation("SalaryStatements");
+                });
+
+            modelBuilder.Entity("Domain.Request", b =>
+                {
+                    b.Navigation("RequestRecurrenceDays");
                 });
 
             modelBuilder.Entity("Domain.Sys_AttachmentType", b =>

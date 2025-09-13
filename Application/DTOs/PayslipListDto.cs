@@ -6,5 +6,7 @@
         public DateOnly Date { get; set; }
         public double USD { get; set; }
         public double LBP { get; set; }
+        public double Allowences { get; set; }
+        public double Expenses { get; set; }
     }
 }

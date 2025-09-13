@@ -13,17 +13,22 @@ namespace Application.DTOs
         public DateTime ToDate { get; set; }
         public string ManagerStatus { get; set; }
         public string HrStatus { get; set; }
+        public DateTime CreatedDate { get; set; }
 
     }
     public class MyRequestsDto : BaseRequestDto
     {
         public string Manager { get; set; }
+        public decimal TotalDays { get; set; }
+
     }
 
 
     public class TeamRequestsDto : BaseRequestDto
     {
         public string Requestor { get; set; }
+        public decimal TotalDays { get; set; }
+
     }
 
 

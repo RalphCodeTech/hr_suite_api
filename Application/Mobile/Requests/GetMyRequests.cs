@@ -38,7 +38,9 @@ namespace Application.Mobile.Requests
                                                                 FromDate = x.FromDate,
                                                                 ToDate = x.ToDate,
                                                                 ManagerStatus = x.ManagerStatus.Name,
-                                                                HrStatus = x.HrStatus.Name
+                                                                HrStatus = x.HrStatus.Name,
+                                                                TotalDays = x.TotalDays,
+                                                                CreatedDate = x.CreatedDate
                                                             }).ToListAsync(cancellationToken: cancellationToken);
 
                 if(requests == null)
