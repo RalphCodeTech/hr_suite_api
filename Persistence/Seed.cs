@@ -131,7 +131,8 @@ namespace Persistence
                         new Sys_MediaType {Id = 1, Type = "pdf", MaxSize = 1000, Extension = ".pdf"},
                         new Sys_MediaType {Id = 2, Type = "png", MaxSize = 1000, Extension = ".png"},
                         new Sys_MediaType {Id = 3, Type = "jpeg", MaxSize = 1000, Extension = ".jpeg"},
-                        new Sys_MediaType {Id = 4, Type = "jpg", MaxSize = 1000, Extension = ".jpg"}
+                        new Sys_MediaType {Id = 4, Type = "jpg", MaxSize = 1000, Extension = ".jpg"},
+                        new Sys_MediaType {Id = 5, Type = "mp4", MaxSize = 1000, Extension = ".mp4"}
                     ];
 
                     context.Sys_MediaTypes.AddRange(mediaTypes);

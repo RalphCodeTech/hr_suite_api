@@ -31,6 +31,7 @@ namespace Persistence
         public DbSet<Sys_AttachmentType> Sys_AttachmentTypes { get; set; }
         public DbSet<Sys_MediaType> Sys_MediaTypes { get; set; }
         public DbSet<RequestRecurrenceDay> RequestRecurrenceDays { get; set; }
+        public DbSet<Feed> Feeds { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
