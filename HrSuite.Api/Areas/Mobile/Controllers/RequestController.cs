@@ -111,5 +111,12 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
         {
             return HandleResult(await Mediator.Send(new GetCorporateWFH.Query { }));
         }
+
+        [AllowAnonymous]
+        [HttpGet("update")]
+        public async Task<IActionResult> GetAllowedWFH(UpdateRequestDto requestDto)
+        {
+            return HandleResult(await Mediator.Send(new UpdateRequest.Command { RequestDto = requestDto, UserId = UserId }));
+        }
     }
 }
