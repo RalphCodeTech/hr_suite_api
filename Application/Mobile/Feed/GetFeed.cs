@@ -62,6 +62,7 @@ namespace Application.Mobile.Feed
                     Text = f.Feed.Text,
                     FullName = f.FullName,
                     JobTitle = f.JobTitle,
+                    ProfileId = f.Profile.Id,
                     CreatedTime = f.Feed.CreatedDate,
                     ProfilePicture = attachments
                         .Where(a => a.RecordId == f.Profile.Id && a.AttachmentTypeId == "Profile")

@@ -27,6 +27,13 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
             return HandleResult(await Mediator.Send(new GetFeed.Query { Tens = tens }));
         }
 
+        [AllowAnonymous]
+        [HttpPost("delete")]
+        public async Task<IActionResult> DeletePost(int id)
+        {
+            return HandleResult(await Mediator.Send(new DeletePost.Command { Id = id }));
+        }
+
 
         [AllowAnonymous]
         [HttpPost("create")]

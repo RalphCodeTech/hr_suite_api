@@ -32,3 +32,5 @@ artifacts/
 
 # Optional if you use Azure settings or secrets
 secrets.json
+
+.vs
