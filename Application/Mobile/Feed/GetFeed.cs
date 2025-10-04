@@ -75,7 +75,7 @@ namespace Application.Mobile.Feed
                         .Select(a => a.FileName)
                         .ToList()
                 }).ToList();
-                Console.WriteLine(statement);
+
                 return Result<List<ListFeedDto>>.Success(statement);
             }
 

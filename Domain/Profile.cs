@@ -30,7 +30,8 @@ namespace Domain
         public decimal LeaveBalance { get; set; }
         [Column(TypeName = "decimal(4,2)")]
         public decimal SickBalance { get; set; }
-        public DateOnly ContractStartDate { get; set; }
+        public DateTime ContractStartDate { get; set; }
+        public DateTime? ContractTerminationDate { get; set; }
         public bool IsHeadOfDepartment { get; set; }
         public DateTime CreateDate { get; set; }
         public double AllowedLeave { get; set; }

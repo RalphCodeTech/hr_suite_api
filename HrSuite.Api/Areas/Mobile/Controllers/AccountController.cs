@@ -31,9 +31,16 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
 
         [AllowAnonymous]
         [HttpGet("user")]
-        public async Task<IActionResult> User()
+        public async Task<IActionResult> UserBalances()
         {
             return HandleResult(await Mediator.Send(new GetUserBalances.Query { Id = UserId }));
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public async Task<IActionResult> Account()
+        {
+            return HandleResult(await Mediator.Send(new GetAccountDetails.Query { Id = UserId }));
         }
 
         [AllowAnonymous]

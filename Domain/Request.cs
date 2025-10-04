@@ -24,8 +24,8 @@ namespace Domain
         public Sys_Status ManagerStatus { get; set; }
         public int HrStatusId { get; set; }
         public Sys_Status HrStatus { get; set; }
-        public DateTime HrResponseDate { get; set; }
-        public DateTime ManagerResponseDate { get; set; }
+        public DateTime? HrResponseDate { get; set; }
+        public DateTime? ManagerResponseDate { get; set; }
         public DateTime CreatedDate { get; set; } = DateTime.Now;
         public string? Notes { get; set; }
         public int RequestTypeId { get; set; }

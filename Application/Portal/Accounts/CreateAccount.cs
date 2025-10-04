@@ -60,7 +60,7 @@ namespace Application.Portal.Accounts
                         FirstName = request.NewUser.FirstName,
                         LastName = request.NewUser.LastName,
                         Email = request.NewUser.Email,
-                        ContractStartDate = request.NewUser.ContractStartDate,
+                        ContractStartDate = request.NewUser.ContractStartDate.ToDateTime(TimeOnly.MinValue),
                         Position = request.NewUser.Position,
                         DepartmentId = request.NewUser.DepartmentId,
                         ManagerId = request.NewUser.ManagerId == 0 ? null : request.NewUser.ManagerId,

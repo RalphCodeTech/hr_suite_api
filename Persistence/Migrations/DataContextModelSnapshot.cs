@@ -231,8 +231,11 @@ namespace Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<DateOnly>("ContractStartDate")
-                        .HasColumnType("date");
+                    b.Property<DateTime>("ContractStartDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("ContractTerminationDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime>("CreateDate")
                         .HasColumnType("datetime2");
@@ -395,7 +398,7 @@ namespace Persistence.Migrations
                     b.Property<DateTime>("FromDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("HrResponseDate")
+                    b.Property<DateTime?>("HrResponseDate")
                         .HasColumnType("datetime2");
 
                     b.Property<int>("HrStatusId")
@@ -410,7 +413,7 @@ namespace Persistence.Migrations
                     b.Property<bool>("IsToHalfDay")
                         .HasColumnType("bit");
 
-                    b.Property<DateTime>("ManagerResponseDate")
+                    b.Property<DateTime?>("ManagerResponseDate")
                         .HasColumnType("datetime2");
 
                     b.Property<int>("ManagerStatusId")
