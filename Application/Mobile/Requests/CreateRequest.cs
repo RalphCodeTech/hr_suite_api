@@ -12,7 +12,7 @@ using System.Globalization;
 
 namespace Application.Mobile.Requests
 {
-    public class UpsertRequest
+    public class CreateRequest
     {
         public class Command : IRequest<Result<int>>
         {
@@ -50,6 +50,7 @@ namespace Application.Mobile.Requests
                         HrResponseDate = request.requestDto.HrResponseDate,
                         ManagerResponseDate = request.requestDto.ManagerResponseDate,
                         Notes = request.requestDto.Notes,
+                        HrNotes = request.requestDto.HrNotes,
                         RequestTypeId = request.requestDto.RequestTypeId,
                         IsFromHalfDay = request.requestDto.IsFromHalfDay,
                         IsToHalfDay = request.requestDto.IsToHalfDay,

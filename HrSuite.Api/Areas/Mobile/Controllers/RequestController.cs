@@ -44,6 +44,12 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
             return HandleResult(await Mediator.Send(new GetUserWFH.Query { Id = id }));
         }
 
+        [HttpPost("update")]
+        public async Task<IActionResult> UpdateRequest(UpdateRequestDto dto)
+        {
+            return HandleResult(await Mediator.Send(new UpdateRequest.Command { RequestDto = dto, Role = Role }));
+        }
+
         [AllowAnonymous]
         [HttpPost("submit")]
         public async Task<IActionResult> SubmitRequest()
@@ -75,7 +81,7 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
                     }
                 }
 
-                var result = await Mediator.Send(new UpsertRequest.Command { requestDto = RequestDto });
+                var result = await Mediator.Send(new CreateRequest.Command { requestDto = RequestDto });
 
                 if (!result.IsSuccess || result?.Value == null)
                 {
@@ -110,13 +116,6 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
         public async Task<IActionResult> GetAllowedWFH()
         {
             return HandleResult(await Mediator.Send(new GetCorporateWFH.Query { }));
-        }
-
-        [AllowAnonymous]
-        [HttpGet("update")]
-        public async Task<IActionResult> GetAllowedWFH(UpdateRequestDto requestDto)
-        {
-            return HandleResult(await Mediator.Send(new UpdateRequest.Command { RequestDto = requestDto, UserId = UserId }));
         }
     }
 }

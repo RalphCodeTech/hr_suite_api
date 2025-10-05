@@ -11,8 +11,9 @@
         public int DepartmentId { get; set; }
         public int ManagerId { get; set; }
         public decimal LeaveBalance { get; set; }
+        public decimal SickBalance { get; set; }
         public DateOnly ContractStartDate { get; set; }
-        public bool IsHeadOfDepartment { get; set; }
+        public bool IsHeadOfDepartment { get; set; } = false;
         public string Role { get; set; }
     }
 }

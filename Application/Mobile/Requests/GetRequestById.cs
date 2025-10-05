@@ -46,6 +46,7 @@ namespace Application.Mobile.Requests
                                                 HrResponseDate = x.HrResponseDate,
                                                 ManagerResponseDate = x.ManagerResponseDate,
                                                 Notes = x.Notes ?? string.Empty,
+                                                HrNotes = x.HrNotes ?? string.Empty,
                                                 ManagerStatus = x.ManagerStatus.Name,
                                                 HrStatus = x.HrStatus.Name,
                                                 DocumentUrl = attachment ?? string.Empty

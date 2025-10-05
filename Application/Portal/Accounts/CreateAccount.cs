@@ -65,6 +65,7 @@ namespace Application.Portal.Accounts
                         DepartmentId = request.NewUser.DepartmentId,
                         ManagerId = request.NewUser.ManagerId == 0 ? null : request.NewUser.ManagerId,
                         LeaveBalance = request.NewUser.LeaveBalance,
+                        SickBalance = request.NewUser.SickBalance,
                         UserName = user.UserName,
                         MobileNumber = request.NewUser.MobileNumber,
                         CreateDate = DateTime.UtcNow,

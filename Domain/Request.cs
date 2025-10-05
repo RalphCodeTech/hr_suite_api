@@ -28,6 +28,7 @@ namespace Domain
         public DateTime? ManagerResponseDate { get; set; }
         public DateTime CreatedDate { get; set; } = DateTime.Now;
         public string? Notes { get; set; }
+        public string? HrNotes { get; set; }
         public int RequestTypeId { get; set; }
         public Sys_RequestType RequestType { get; set; }
         public bool IsFromHalfDay { get; set; }

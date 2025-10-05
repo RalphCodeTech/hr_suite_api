@@ -65,13 +65,24 @@ namespace Application.Mobile.Reports
                 // Rejection reasons
                 var rejectionReasons = allRequests
                     .Where(r => r.ManagerStatusId == (int)RequestStatus.Rejected || r.HrStatusId == (int)RequestStatus.Rejected)
-                    .GroupBy(r => r.Notes)
+                    .GroupBy(r => new { r.Notes, r.HrNotes })
                     .Select(g => new RejectionReasonDto
                     {
-                        Reason = g.Key ?? "Unknown",
+                        Reason = $"{(string.IsNullOrEmpty(g.Key.Notes) ? "" : $"Manager: {g.Key.Notes}")}{(!string.IsNullOrEmpty(g.Key.Notes) && !string.IsNullOrEmpty(g.Key.HrNotes) ? " | " : "")}{(string.IsNullOrEmpty(g.Key.HrNotes) ? "" : $"HR: {g.Key.HrNotes}")}".Trim(),
                         Count = g.Count()
                     })
+                    .Where(r => !string.IsNullOrEmpty(r.Reason))
                     .ToList();
+
+                // Add unknown reason if there are any empty ones
+                var unknownCount = allRequests
+                    .Count(r => (r.ManagerStatusId == (int)RequestStatus.Rejected || r.HrStatusId == (int)RequestStatus.Rejected)
+                            && string.IsNullOrEmpty(r.Notes) && string.IsNullOrEmpty(r.HrNotes));
+
+                if (unknownCount > 0)
+                {
+                    rejectionReasons.Add(new RejectionReasonDto { Reason = "Unknown", Count = unknownCount });
+                }
 
                 var report = new LeaveApprovalRateReportDto
                 {

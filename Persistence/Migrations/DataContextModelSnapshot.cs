@@ -398,6 +398,9 @@ namespace Persistence.Migrations
                     b.Property<DateTime>("FromDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("HrNotes")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime?>("HrResponseDate")
                         .HasColumnType("datetime2");
 

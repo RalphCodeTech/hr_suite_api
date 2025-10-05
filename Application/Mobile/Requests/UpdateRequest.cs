@@ -9,6 +9,7 @@ using Microsoft.Extensions.Localization;
 using Persistence;
 using Serilog;
 using System.Globalization;
+using Utilities;
 
 namespace Application.Mobile.Requests
 {
@@ -17,7 +18,7 @@ namespace Application.Mobile.Requests
         public class Command : IRequest<Result<int>>
         {
             public UpdateRequestDto RequestDto;
-            public string UserId;
+            public string Role;
         }
 
 
@@ -41,7 +42,23 @@ namespace Application.Mobile.Requests
                         return Result<int>.Failure("Request does not exist");
                     }
 
+                    if (request.Role == SD.Role_Admin)
+                    {
+                        ExistingRequest.HrStatusId = request.RequestDto.IsApproved ? (int)SD.RequestStatus.Accepted : (int)SD.RequestStatus.Rejected;
+                        ExistingRequest.HrNotes = request.RequestDto.Comment;
+                        ExistingRequest.ManagerStatusId = ExistingRequest.ManagerStatusId == (int)SD.RequestStatus.Pending ?
+                            (request.RequestDto.IsApproved ? (int)SD.RequestStatus.Accepted : (int)SD.RequestStatus.Rejected) :
+                            ExistingRequest.ManagerStatusId;
 
+                        return Result<int>.Success(1);
+                    }
+
+                    
+                    ExistingRequest.ManagerStatusId = request.RequestDto.IsApproved ? (int)SD.RequestStatus.Accepted : (int)SD.RequestStatus.Rejected;
+                    ExistingRequest.Notes = request.RequestDto.Comment;
+
+                    _context.Requests.Update(ExistingRequest);
+                    await _context.SaveChangesAsync(cancellationToken);
 
                     return Result<int>.Success(1);
                 }

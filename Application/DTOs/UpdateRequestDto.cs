@@ -2,8 +2,8 @@
 {
     public class UpdateRequestDto
     {
-        public int Id;
-        public string Comment;
-        public bool IsApproved;
+        public int Id { get; set; }
+        public string Comment { get; set; }
+        public bool IsApproved { get; set; }
     }
 }
