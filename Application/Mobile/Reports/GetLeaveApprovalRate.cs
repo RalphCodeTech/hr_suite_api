@@ -51,15 +51,16 @@ namespace Application.Mobile.Reports
 
                 // By request type
                 var byType = allRequests
-                    .GroupBy(r => r.RequestType)
-                    .Select(g => new ApprovalRateByTypeDto
-                    {
-                        RequestType = g.Key.Name,
-                        TotalRequests = g.Count(),
-                        ApprovalRate = g.Count() == 0 ? 0 : g.Count(r => r.ManagerStatusId == (int)RequestStatus.Accepted
-                                                                   && r.HrStatusId == (int)RequestStatus.Accepted) * 100.0 / g.Count()
-                    })
-                    .ToList();
+                                .GroupBy(r => r.RequestType?.Name ?? "Unknown")
+                                .Select(g => new ApprovalRateByTypeDto
+                                {
+                                    RequestType = g.Key,
+                                    TotalRequests = g.Count(),
+                                    ApprovalRate = g.Count() == 0 ? 0 :
+                                        g.Count(r => r.ManagerStatusId == (int)RequestStatus.Accepted
+                                                  && r.HrStatusId == (int)RequestStatus.Accepted) * 100.0 / g.Count()
+                                })
+                                .ToList();
 
                 // Rejection reasons
                 var rejectionReasons = allRequests

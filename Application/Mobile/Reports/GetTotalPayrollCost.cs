@@ -60,11 +60,15 @@ namespace Application.Mobile.Reports
                     var monthStart = new DateTime(now.Year, now.Month, 1).AddMonths(-i);
                     var monthEnd = monthStart.AddMonths(1).AddTicks(-1);
 
+                    var monthStartDateOnly = DateOnly.FromDateTime(monthStart);
+                    var monthEndDateOnly = DateOnly.FromDateTime(monthEnd);
+
                     var monthlyCost = await _context.SalaryStatements
-                        .Where(p => p.Date.ToDateTime(TimeOnly.MinValue) >= monthStart &&
-                                    p.Date.ToDateTime(TimeOnly.MinValue) <= monthEnd)
-                        .SumAsync(p => p.SalaryUSD + p.Transportation + p.ExpenseLivingConditions + p.FamilyAllownces,
-                                  cancellationToken);
+                        .Where(p => p.Date >= monthStartDateOnly && p.Date <= monthEndDateOnly)
+                        .SumAsync(
+                            p => p.SalaryUSD + p.Transportation + p.ExpenseLivingConditions + p.FamilyAllownces,
+                            cancellationToken
+                        );
 
                     monthlyTrend.Add(new MonthlyPayrollDto
                     {
