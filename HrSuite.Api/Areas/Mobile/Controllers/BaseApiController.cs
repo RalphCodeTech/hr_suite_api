@@ -2,6 +2,7 @@
 using HrSuite.Api.Extensions;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace HrSuite.Api.Areas.Mobile.Controllers
 {
@@ -35,8 +36,7 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
             {
                 if (User != null)
                 {
-
-                    var userRoleClaim = User.Claims.FirstOrDefault(c => c.Type == "role");
+                    var userRoleClaim = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Role);
 
                     if (userRoleClaim != null)
                         return userRoleClaim.Value;

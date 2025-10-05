@@ -1,11 +1,10 @@
 ﻿using Application.Core;
 using Application.DTOs;
+using Domain;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 using Utilities;
-using static Application.DTOs.BaseRequestDto;
-using static Utilities.SD;
 
 namespace Application.Mobile.Requests
 {
@@ -27,31 +26,41 @@ namespace Application.Mobile.Requests
 
             public async Task<Result<List<TeamRequestsDto>>> Handle(Query request, CancellationToken cancellationToken)
             {
-                var requests = await _context.Requests
-                                            .Where(x =>
-                                                x.Profile.ManagerId == _context.Profiles
-                                                    .Where(p => p.AppUserId == request.Id)
-                                                    .Select(p => p.Id)
-                                                    .FirstOrDefault()
-                                                || (request.Role == SD.Role_Admin
-                                                    && x.ManagerStatusId == (int)SD.RequestStatus.Accepted
-                                                    && x.HrStatusId == (int)SD.RequestStatus.Pending))
-                                            .Include(x => x.RequestType)
-                                            .Include(x => x.Profile)
-                                            .OrderByDescending(x => x.FromDate)
-                                            .Select(x => new TeamRequestsDto
-                                            {
-                                                Id = x.Id,
-                                                Requestor = $"{x.Profile.FirstName} {x.Profile.LastName}",
-                                                RequestName = x.RequestType.Name,
-                                                FromDate = x.FromDate,
-                                                ToDate = x.ToDate,
-                                                ManagerStatus = x.ManagerStatus.Name,
-                                                HrStatus = x.HrStatus.Name,
-                                                TotalDays = x.TotalDays,
-                                                CreatedDate = x.CreatedDate
-                                            })
-                                            .ToListAsync(cancellationToken);
+                var managerProfileId = await _context.Profiles
+                    .Where(p => p.AppUserId == request.Id)
+                    .Select(p => p.Id)
+                    .FirstOrDefaultAsync(cancellationToken);
+
+                bool isAdmin = request.Role == SD.Role_Admin;
+
+                var query = _context.Requests
+                    .Include(x => x.RequestType)
+                    .Include(x => x.Profile)
+                    .Where(x =>
+                        (x.Profile.ManagerId == managerProfileId &&
+                         x.ManagerStatusId == (int)SD.RequestStatus.Pending)
+
+                        || (isAdmin &&
+                            x.ManagerStatusId == (int)SD.RequestStatus.Accepted &&
+                            x.HrStatusId == (int)SD.RequestStatus.Pending)
+                    );
+
+                var requests = await query
+                    .OrderByDescending(x => x.FromDate)
+                    .Select(x => new TeamRequestsDto
+                    {
+                        Id = x.Id,
+                        Requestor = $"{x.Profile.FirstName} {x.Profile.LastName}",
+                        RequestName = x.RequestType.Name,
+                        FromDate = x.FromDate,
+                        ToDate = x.ToDate,
+                        ManagerStatus = x.ManagerStatus.Name,
+                        HrStatus = x.HrStatus.Name,
+                        TotalDays = x.TotalDays,
+                        CreatedDate = x.CreatedDate
+                    })
+                    .ToListAsync(cancellationToken);
+
 
 
 

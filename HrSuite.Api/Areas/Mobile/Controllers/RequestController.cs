@@ -47,7 +47,7 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
         [HttpPost("update")]
         public async Task<IActionResult> UpdateRequest(UpdateRequestDto dto)
         {
-            return HandleResult(await Mediator.Send(new UpdateRequest.Command { RequestDto = dto, Role = Role }));
+            return HandleResult(await Mediator.Send(new UpdateRequest.Command { RequestDto = dto, UserId = UserId, Role = Role }));
         }
 
         [AllowAnonymous]
