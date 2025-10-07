@@ -30,7 +30,8 @@ namespace HrSuite.Api.Services
                 new Claim("email" , user.Email ?? ""),
                 new Claim(ClaimTypes.Role, roleClaims),
                 new Claim("profileId", user?.Profile?.Id.ToString()),
-                new Claim("position", user.Profile.Position)
+                new Claim("position", user.Profile.Position),
+                new Claim("displayName", $"{user.Profile.FirstName} {user.Profile.LastName}")
 
             };
 

@@ -1,11 +1,9 @@
 ﻿using Application.DTOs;
 using Application.Mobile.Accounts;
 using Application.Portal.Accounts;
-using Domain;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using SignIn = Application.Portal.Accounts.SignIn;
 
 namespace HrSuite.Api.Areas.Portal.Controllers
 {
