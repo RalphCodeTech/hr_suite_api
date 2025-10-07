@@ -28,7 +28,9 @@ namespace HrSuite.Api.Services
             {
                 new Claim("id", user.Id),
                 new Claim("email" , user.Email ?? ""),
-                new Claim(ClaimTypes.Role, roleClaims)
+                new Claim(ClaimTypes.Role, roleClaims),
+                new Claim("profileId", user?.Profile?.Id.ToString()),
+                new Claim("position", user.Profile.Position)
 
             };
 
