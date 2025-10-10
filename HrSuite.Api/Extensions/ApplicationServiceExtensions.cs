@@ -111,7 +111,7 @@ namespace HrSuite.Api.Extensions
                             .AllowAnyMethod()
                             .AllowAnyHeader()
                             .AllowCredentials()
-                            .WithOrigins("http://localhost:7029", "http://localhost:5031");
+                            .WithOrigins("http://localhost:7029", "http://localhost:5031", "http://localhost:5173");
                     });
                 });
             //services.AddSignalR();

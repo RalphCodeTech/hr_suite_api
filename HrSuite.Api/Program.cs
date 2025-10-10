@@ -22,10 +22,10 @@ var app = builder.Build();
 app.UseSwagger();
 app.UseSwaggerUI();
 
+app.UseCors("CorsPolicy");
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
-app.UseHttpsRedirection();
 app.UseDefaultFiles();
 // Allow static file serving
 app.UseStaticFiles(new StaticFileOptions

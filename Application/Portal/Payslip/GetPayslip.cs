@@ -1,0 +1,49 @@
+using Application.Core;
+using Application.DTOs;
+using MediatR;
+using Microsoft.EntityFrameworkCore;
+using Persistence;
+
+namespace Application.Portal.Payslip
+{
+    public class GetPayslip
+    {
+        public class Query : IRequest<Result<PayslipDto>>
+        {
+            public int PayslipId { get; set; }
+            public DateTime Date { get; set; }
+        }
+
+        public class Handler : IRequestHandler<Query, Result<PayslipDto>>
+        {
+            private readonly DataContext _context;
+            public Handler(DataContext dataContext)
+            {
+                _context = dataContext;
+            }
+
+            public async Task<Result<PayslipDto>> Handle(Query request, CancellationToken cancellationToken)
+            {
+                PayslipDto? statement = await _context.SalaryStatements.Where(x => x.Id == request.PayslipId)
+                                                                           .Select(x => new PayslipDto()
+                                                                           {
+                                                                               Transportation = x.Transportation,
+                                                                               ExpenseLivingConditions = x.ExpenseLivingConditions,
+                                                                               FamilyAllownces = x.FamilyAllownces,
+                                                                               IncomeTax = x.IncomeTax,
+                                                                               NSSF = x.NSSF,
+                                                                               SalaryLBP = x.SalaryLBP,
+                                                                               SalaryUSD = x.SalaryUSD,
+                                                                               Date = x.Date,
+                                                                           }).FirstOrDefaultAsync(cancellationToken: cancellationToken);
+
+                if (statement == null)
+                {
+                    return Result<PayslipDto>.Failure("No record found.");
+                }
+
+                return Result<PayslipDto>.Success(statement);
+            }
+        }
+    }
+}

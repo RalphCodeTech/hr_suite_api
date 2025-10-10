@@ -2,6 +2,7 @@
 using HrSuite.Api.Extensions;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace HrSuite.Api.Areas.Portal.Controllers
 {
@@ -40,6 +41,23 @@ namespace HrSuite.Api.Areas.Portal.Controllers
 
                     if (userEmailClaim != null)
                         return userEmailClaim.Value;
+                }
+
+                return null;
+            }
+        }
+
+        public string Role
+        {
+            get
+            {
+                if (User != null)
+                {
+
+                    var userRole = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Role);
+
+                    if (userRole != null)
+                        return userRole.Value;
                 }
 
                 return null;
