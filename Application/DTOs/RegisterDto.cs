@@ -15,5 +15,6 @@
         public DateOnly ContractStartDate { get; set; }
         public bool IsHeadOfDepartment { get; set; } = false;
         public string Role { get; set; }
+        public int Salary { get; set; }
     }
 }

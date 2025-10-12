@@ -111,6 +111,7 @@ namespace HrSuite.Api.Extensions
                             .AllowAnyMethod()
                             .AllowAnyHeader()
                             .AllowCredentials()
+                            .WithExposedHeaders("Pagination")
                             .WithOrigins("http://localhost:7029", "http://localhost:5031", "http://localhost:5173");
                     });
                 });

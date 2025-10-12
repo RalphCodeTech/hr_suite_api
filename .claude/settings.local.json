@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Where-Object { $_ullName -notmatch '\\\\obj\\\\|\\\\bin\\\\' })",
+      "Bash(Select-Object -ExpandProperty FullName)",
+      "Bash(find:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

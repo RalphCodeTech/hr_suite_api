@@ -69,6 +69,9 @@ namespace Application.Portal.Accounts
                         UserName = user.UserName,
                         MobileNumber = request.NewUser.MobileNumber,
                         CreateDate = DateTime.UtcNow,
+                        IsHeadOfDepartment = request.NewUser.Role != SD.Role_Member && request.NewUser.IsHeadOfDepartment,
+                        SalaryUSD = request.NewUser.Salary,
+                        AllowedLeave = (double)request.NewUser.LeaveBalance / 12,
                         IsActive = true
                     };
 

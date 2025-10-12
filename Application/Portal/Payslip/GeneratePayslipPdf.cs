@@ -185,7 +185,7 @@ namespace Application.Portal.Payslip
                                 column.Item().BorderTop(2).BorderColor(Colors.Blue.Medium).PaddingVertical(10).Row(row =>
                                 {
                                     row.RelativeItem().Text("Net Salary:").FontSize(16).Bold().FontColor(Colors.Blue.Medium);
-                                    row.RelativeItem().AlignRight().Text($"{netSalary:N0} LBP").FontSize(16).Bold().FontColor(Colors.Blue.Medium);
+                                    row.RelativeItem().AlignRight().Text($"{netSalary:N0} USD").FontSize(16).Bold().FontColor(Colors.Blue.Medium);
                                 });
                             });
 

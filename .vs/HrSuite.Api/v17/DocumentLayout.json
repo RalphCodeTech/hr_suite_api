@@ -3,32 +3,60 @@
   "WorkspaceRootPath": "C:\\Projects\\HrSuite_api\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|c:\\projects\\hrsuite_api\\application\\dtos\\createrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|solutionrelative:application\\dtos\\createrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C3C2D588-67C0-4945-BE02-0FD002F0D0F0}|HrSuite.Api\\HrSuite.Api.csproj|c:\\projects\\hrsuite_api\\hrsuite.api\\areas\\portal\\controllers\\organizationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C3C2D588-67C0-4945-BE02-0FD002F0D0F0}|HrSuite.Api\\HrSuite.Api.csproj|solutionrelative:hrsuite.api\\areas\\portal\\controllers\\organizationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9033E741-81A2-48FA-9086-CEA1F56BDDB5}|Infrastructure\\Infrastructure.csproj|c:\\projects\\hrsuite_api\\infrastructure\\files\\fileaccessor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9033E741-81A2-48FA-9086-CEA1F56BDDB5}|Infrastructure\\Infrastructure.csproj|solutionrelative:infrastructure\\files\\fileaccessor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|c:\\projects\\hrsuite_api\\application\\portal\\organization\\getdepartments.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|solutionrelative:application\\portal\\organization\\getdepartments.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C3C2D588-67C0-4945-BE02-0FD002F0D0F0}|HrSuite.Api\\HrSuite.Api.csproj|c:\\projects\\hrsuite_api\\hrsuite.api\\areas\\mobile\\controllers\\requestcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C3C2D588-67C0-4945-BE02-0FD002F0D0F0}|HrSuite.Api\\HrSuite.Api.csproj|solutionrelative:hrsuite.api\\areas\\mobile\\controllers\\requestcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|c:\\projects\\hrsuite_api\\application\\portal\\accounts\\createaccount.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|solutionrelative:application\\portal\\accounts\\createaccount.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{13BD569C-FFCD-4AB8-9316-66689A3C1ED9}|Utilities\\Utilities.csproj|c:\\projects\\hrsuite_api\\utilities\\sd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{13BD569C-FFCD-4AB8-9316-66689A3C1ED9}|Utilities\\Utilities.csproj|solutionrelative:utilities\\sd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C3C2D588-67C0-4945-BE02-0FD002F0D0F0}|HrSuite.Api\\HrSuite.Api.csproj|c:\\projects\\hrsuite_api\\hrsuite.api\\areas\\portal\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C3C2D588-67C0-4945-BE02-0FD002F0D0F0}|HrSuite.Api\\HrSuite.Api.csproj|solutionrelative:hrsuite.api\\areas\\portal\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B9BF3405-F359-4F51-B108-81D250A42C05}|Domain\\Domain.csproj|c:\\projects\\hrsuite_api\\domain\\request.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B9BF3405-F359-4F51-B108-81D250A42C05}|Domain\\Domain.csproj|solutionrelative:domain\\request.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|c:\\projects\\hrsuite_api\\application\\portal\\organization\\getmanagers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|solutionrelative:application\\portal\\organization\\getmanagers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|c:\\projects\\hrsuite_api\\application\\mobile\\requests\\upsertrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|solutionrelative:application\\mobile\\requests\\upsertrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|c:\\projects\\hrsuite_api\\application\\dtos\\optiondto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|solutionrelative:application\\dtos\\optiondto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B9BF3405-F359-4F51-B108-81D250A42C05}|Domain\\Domain.csproj|c:\\projects\\hrsuite_api\\domain\\apilog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B9BF3405-F359-4F51-B108-81D250A42C05}|Domain\\Domain.csproj|solutionrelative:domain\\apilog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C3C2D588-67C0-4945-BE02-0FD002F0D0F0}|HrSuite.Api\\HrSuite.Api.csproj|c:\\projects\\hrsuite_api\\hrsuite.api\\areas\\mobile\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C3C2D588-67C0-4945-BE02-0FD002F0D0F0}|HrSuite.Api\\HrSuite.Api.csproj|solutionrelative:hrsuite.api\\areas\\mobile\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|c:\\projects\\hrsuite_api\\application\\portal\\accounts\\getuserbalances.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|solutionrelative:application\\portal\\accounts\\getuserbalances.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|c:\\projects\\hrsuite_api\\application\\dtos\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|solutionrelative:application\\dtos\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C3C2D588-67C0-4945-BE02-0FD002F0D0F0}|HrSuite.Api\\HrSuite.Api.csproj|c:\\projects\\hrsuite_api\\hrsuite.api\\areas\\portal\\controllers\\reportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C3C2D588-67C0-4945-BE02-0FD002F0D0F0}|HrSuite.Api\\HrSuite.Api.csproj|solutionrelative:hrsuite.api\\areas\\portal\\controllers\\reportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C3C2D588-67C0-4945-BE02-0FD002F0D0F0}|HrSuite.Api\\HrSuite.Api.csproj|c:\\projects\\hrsuite_api\\hrsuite.api\\areas\\portal\\controllers\\feedcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C3C2D588-67C0-4945-BE02-0FD002F0D0F0}|HrSuite.Api\\HrSuite.Api.csproj|solutionrelative:hrsuite.api\\areas\\portal\\controllers\\feedcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C3C2D588-67C0-4945-BE02-0FD002F0D0F0}|HrSuite.Api\\HrSuite.Api.csproj|c:\\projects\\hrsuite_api\\hrsuite.api\\areas\\portal\\controllers\\baseapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C3C2D588-67C0-4945-BE02-0FD002F0D0F0}|HrSuite.Api\\HrSuite.Api.csproj|solutionrelative:hrsuite.api\\areas\\portal\\controllers\\baseapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|c:\\projects\\hrsuite_api\\application\\portal\\requests\\getrequestbyid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|solutionrelative:application\\portal\\requests\\getrequestbyid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|c:\\projects\\hrsuite_api\\application\\portal\\requests\\getteamrequests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1039E982-DB50-40C3-AD28-6876540AF648}|Application\\Application.csproj|solutionrelative:application\\portal\\requests\\getteamrequests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -82,94 +110,182 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "FileAccessor.cs",
-              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Infrastructure\\Files\\FileAccessor.cs",
-              "RelativeDocumentMoniker": "Infrastructure\\Files\\FileAccessor.cs",
-              "ToolTip": "C:\\Projects\\HrSuite_api\\Infrastructure\\Files\\FileAccessor.cs",
-              "RelativeToolTip": "Infrastructure\\Files\\FileAccessor.cs",
-              "ViewState": "AgIAABYAAAAAAAAAAAAwwCEAAAA0AAAAAAAAAA==",
+              "DocumentIndex": 4,
+              "Title": "GetManagers.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Application\\Portal\\Organization\\GetManagers.cs",
+              "RelativeDocumentMoniker": "Application\\Portal\\Organization\\GetManagers.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\Application\\Portal\\Organization\\GetManagers.cs",
+              "RelativeToolTip": "Application\\Portal\\Organization\\GetManagers.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAQwCMAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-10T11:21:52.59Z",
+              "WhenOpened": "2025-10-12T09:31:38.589Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "CreateRequestDto.cs",
-              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Application\\DTOs\\CreateRequestDto.cs",
-              "RelativeDocumentMoniker": "Application\\DTOs\\CreateRequestDto.cs",
-              "ToolTip": "C:\\Projects\\HrSuite_api\\Application\\DTOs\\CreateRequestDto.cs",
-              "RelativeToolTip": "Application\\DTOs\\CreateRequestDto.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAYwBEAAAAFAAAAAAAAAA==",
+              "Title": "OrganizationController.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\HrSuite.Api\\Areas\\Portal\\Controllers\\OrganizationController.cs",
+              "RelativeDocumentMoniker": "HrSuite.Api\\Areas\\Portal\\Controllers\\OrganizationController.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\HrSuite.Api\\Areas\\Portal\\Controllers\\OrganizationController.cs",
+              "RelativeToolTip": "HrSuite.Api\\Areas\\Portal\\Controllers\\OrganizationController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAA7AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-10T09:30:12.993Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Request.cs",
-              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Domain\\Request.cs",
-              "RelativeDocumentMoniker": "Domain\\Request.cs",
-              "ToolTip": "C:\\Projects\\HrSuite_api\\Domain\\Request.cs",
-              "RelativeToolTip": "Domain\\Request.cs",
-              "ViewState": "AgIAAA0AAAAAAAAAAAD4vxMAAAArAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-10T09:33:19.917Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "APILog.cs",
-              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Domain\\APILog.cs",
-              "RelativeDocumentMoniker": "Domain\\APILog.cs",
-              "ToolTip": "C:\\Projects\\HrSuite_api\\Domain\\APILog.cs",
-              "RelativeToolTip": "Domain\\APILog.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAXAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-10T06:37:46.055Z",
+              "WhenOpened": "2025-10-12T09:26:59.789Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "UpsertRequest.cs",
-              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Application\\Mobile\\Requests\\UpsertRequest.cs",
-              "RelativeDocumentMoniker": "Application\\Mobile\\Requests\\UpsertRequest.cs",
-              "ToolTip": "C:\\Projects\\HrSuite_api\\Application\\Mobile\\Requests\\UpsertRequest.cs",
-              "RelativeToolTip": "Application\\Mobile\\Requests\\UpsertRequest.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAnwDcAAABFAAAAAAAAAA==",
+              "Title": "OptionDto.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Application\\DTOs\\OptionDto.cs",
+              "RelativeDocumentMoniker": "Application\\DTOs\\OptionDto.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\Application\\DTOs\\OptionDto.cs",
+              "RelativeToolTip": "Application\\DTOs\\OptionDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-10T06:21:50.522Z",
+              "WhenOpened": "2025-10-12T07:47:32.625Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "GetUserBalances.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Application\\Portal\\Accounts\\GetUserBalances.cs",
+              "RelativeDocumentMoniker": "Application\\Portal\\Accounts\\GetUserBalances.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\Application\\Portal\\Accounts\\GetUserBalances.cs",
+              "RelativeToolTip": "Application\\Portal\\Accounts\\GetUserBalances.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAAADQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-12T07:42:50.582Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GetDepartments.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Application\\Portal\\Organization\\GetDepartments.cs",
+              "RelativeDocumentMoniker": "Application\\Portal\\Organization\\GetDepartments.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\Application\\Portal\\Organization\\GetDepartments.cs",
+              "RelativeToolTip": "Application\\Portal\\Organization\\GetDepartments.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAswBkAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-12T07:42:45.879Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\HrSuite.Api\\Areas\\Mobile\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "HrSuite.Api\\Areas\\Mobile\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\HrSuite.Api\\Areas\\Mobile\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "HrSuite.Api\\Areas\\Mobile\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAMwCgAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-12T07:41:54.487Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "RegisterDto.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Application\\DTOs\\RegisterDto.cs",
+              "RelativeDocumentMoniker": "Application\\DTOs\\RegisterDto.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\Application\\DTOs\\RegisterDto.cs",
+              "RelativeToolTip": "Application\\DTOs\\RegisterDto.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAA7wBEAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-12T07:29:07.124Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "SD.cs",
-              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Utilities\\SD.cs",
-              "RelativeDocumentMoniker": "Utilities\\SD.cs",
-              "ToolTip": "C:\\Projects\\HrSuite_api\\Utilities\\SD.cs",
-              "RelativeToolTip": "Utilities\\SD.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAYwCUAAAAAAAAAAAAAAA==",
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\HrSuite.Api\\Areas\\Portal\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "HrSuite.Api\\Areas\\Portal\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\HrSuite.Api\\Areas\\Portal\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "HrSuite.Api\\Areas\\Portal\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAxwBsAAABFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-09T13:28:20.768Z",
+              "WhenOpened": "2025-10-12T06:53:22.758Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "RequestController.cs",
-              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\HrSuite.Api\\Areas\\Mobile\\Controllers\\RequestController.cs",
-              "RelativeDocumentMoniker": "HrSuite.Api\\Areas\\Mobile\\Controllers\\RequestController.cs",
-              "ToolTip": "C:\\Projects\\HrSuite_api\\HrSuite.Api\\Areas\\Mobile\\Controllers\\RequestController.cs",
-              "RelativeToolTip": "HrSuite.Api\\Areas\\Mobile\\Controllers\\RequestController.cs",
-              "ViewState": "AgIAAE8AAAAAAAAAAAArwFwAAAAIAAAAAAAAAA==",
+              "Title": "CreateAccount.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Application\\Portal\\Accounts\\CreateAccount.cs",
+              "RelativeDocumentMoniker": "Application\\Portal\\Accounts\\CreateAccount.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\Application\\Portal\\Accounts\\CreateAccount.cs",
+              "RelativeToolTip": "Application\\Portal\\Accounts\\CreateAccount.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAAwDUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-09T12:49:16.48Z",
+              "WhenOpened": "2025-10-12T06:53:00.061Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ReportsController.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\HrSuite.Api\\Areas\\Portal\\Controllers\\ReportsController.cs",
+              "RelativeDocumentMoniker": "HrSuite.Api\\Areas\\Portal\\Controllers\\ReportsController.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\HrSuite.Api\\Areas\\Portal\\Controllers\\ReportsController.cs",
+              "RelativeToolTip": "HrSuite.Api\\Areas\\Portal\\Controllers\\ReportsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEcAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-11T06:52:17.409Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "FeedController.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\HrSuite.Api\\Areas\\Portal\\Controllers\\FeedController.cs",
+              "RelativeDocumentMoniker": "HrSuite.Api\\Areas\\Portal\\Controllers\\FeedController.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\HrSuite.Api\\Areas\\Portal\\Controllers\\FeedController.cs",
+              "RelativeToolTip": "HrSuite.Api\\Areas\\Portal\\Controllers\\FeedController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-10T07:13:27.625Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "BaseApiController.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\HrSuite.Api\\Areas\\Portal\\Controllers\\BaseApiController.cs",
+              "RelativeDocumentMoniker": "HrSuite.Api\\Areas\\Portal\\Controllers\\BaseApiController.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\HrSuite.Api\\Areas\\Portal\\Controllers\\BaseApiController.cs",
+              "RelativeToolTip": "HrSuite.Api\\Areas\\Portal\\Controllers\\BaseApiController.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAowDIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-10T05:47:21.213Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "GetTeamRequests.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Application\\Portal\\Requests\\GetTeamRequests.cs",
+              "RelativeDocumentMoniker": "Application\\Portal\\Requests\\GetTeamRequests.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\Application\\Portal\\Requests\\GetTeamRequests.cs",
+              "RelativeToolTip": "Application\\Portal\\Requests\\GetTeamRequests.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAD4vxwAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-10T05:46:56.135Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "GetRequestById.cs",
+              "DocumentMoniker": "C:\\Projects\\HrSuite_api\\Application\\Portal\\Requests\\GetRequestById.cs",
+              "RelativeDocumentMoniker": "Application\\Portal\\Requests\\GetRequestById.cs",
+              "ToolTip": "C:\\Projects\\HrSuite_api\\Application\\Portal\\Requests\\GetRequestById.cs",
+              "RelativeToolTip": "Application\\Portal\\Requests\\GetRequestById.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-10T05:46:49.866Z"
             }
           ]
         }
