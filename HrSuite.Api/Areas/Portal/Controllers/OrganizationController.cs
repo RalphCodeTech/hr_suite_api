@@ -1,4 +1,5 @@
 using Application.Core;
+using Application.DTOs;
 using Application.Portal.Organization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -16,9 +17,30 @@ namespace HrSuite.Api.Areas.Portal.Controllers
 
         [AllowAnonymous]
         [HttpGet("departments")]
-        public async Task<IActionResult> GetDepartments()
+        public async Task<IActionResult> GetAllDepartments()
         {
             return HandleResult(await Mediator.Send(new GetDepartments.Query { }));
+        }
+
+        [AllowAnonymous]
+        [HttpPut("departments")]
+        public async Task<IActionResult> UpdateDepartment(OptionDto dto)
+        {
+            return HandleResult(await Mediator.Send(new UpdateDepartment.Command { dto = dto }));
+        }
+
+        [AllowAnonymous]
+        [HttpGet("corporate-entity")]
+        public async Task<IActionResult> GetCorporateEntity()
+        {
+            return HandleResult(await Mediator.Send(new GetCorporateEntity.Query { }));
+        }
+
+        [AllowAnonymous]
+        [HttpPut("corporate-entity")]
+        public async Task<IActionResult> UpdateCorporateEntity(CorporateEntityDto dto)
+        {
+            return HandleResult(await Mediator.Send(new UpdateCorporateEntity.Command { dto = dto }));
         }
 
         [AllowAnonymous]
