@@ -1,13 +1,22 @@
 using Application.Core;
 using Application.DTOs;
+using Application.Mobile.Attachments;
 using Application.Portal.Organization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Persistence;
 
 namespace HrSuite.Api.Areas.Portal.Controllers
 {
     public class OrganizationController : BaseApiController
     {
+        private readonly DataContext _context;
+        public OrganizationController(DataContext dataContext)
+        {
+            _context = dataContext;
+        }
+
         [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> GetOrganization([FromQuery] PagingParams pagingParams, string? Keyword)
@@ -56,5 +65,52 @@ namespace HrSuite.Api.Areas.Portal.Controllers
         {
             return HandleResult(await Mediator.Send(new GetEmployeeDetails.Query { Id = id }));
         }
+
+        [AllowAnonymous]
+        [HttpPost("upload-handbook")]
+        public async Task<IActionResult> UploadHandbook()
+        {
+            var form = await Request.ReadFormAsync();
+            var file = form.Files?.FirstOrDefault(f => f.Name == "file");
+
+            if (file == null || file.Length == 0)
+                return BadRequest("The file field is required.");
+
+            if (file.Length > 5 * 1024 * 1024)
+                return BadRequest("File size cannot exceed 5MB.");
+
+            if (!file.ContentType.Equals("application/pdf", StringComparison.OrdinalIgnoreCase))
+                return BadRequest("Only PDF files are allowed.");
+
+
+            int attachmentId = await _context.RecordsAttachments
+                .Where(x => x.AttachmentTypeId == "Handbook")
+                .Select(x => x.Id)
+                .FirstOrDefaultAsync();
+
+            var renamedFile = new FormFile(file.OpenReadStream(), 0, file.Length, "file", "handbook.pdf")
+            {
+                Headers = file.Headers,
+                ContentType = "application/pdf"
+            };
+
+            var fileDto = new FileDto
+            {
+                Id = attachmentId,
+                FileUrl = "",
+                AttachmentType = "Handbook",
+                RecordId = 0,
+                RecordTypeId = 0,
+            };
+
+            var result = await Mediator.Send(new AddOrUpdateRecordAttachments.Command
+            {
+                FileDto = fileDto,
+                FormFile = [renamedFile]
+            });
+
+            return HandleResult(result);
+        }
+
     }
 }

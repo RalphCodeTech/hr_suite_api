@@ -186,8 +186,10 @@ namespace Persistence
 
                     List<Sys_AttachmentType> attachmentTypes =
                     [
+                        new Sys_AttachmentType {Type = "AdditionalDocuments", Dimensions = null, ThumbnailDimensions = null},
+                        new Sys_AttachmentType {Type = "Feed", Dimensions = null, ThumbnailDimensions = null},
                         new Sys_AttachmentType {Type = "Profile", Dimensions = null, ThumbnailDimensions = null},
-                        new Sys_AttachmentType {Type = "Feed", Dimensions = null, ThumbnailDimensions = null}
+                        new Sys_AttachmentType {Type = "CorporateDocument", Dimensions = null, ThumbnailDimensions = null}
                     ];
 
                     context.Sys_AttachmentTypes.AddRange(attachmentTypes);

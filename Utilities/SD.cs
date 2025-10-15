@@ -39,8 +39,9 @@
         public enum AttachmentTypes
         {
             AdditionalDocuments = 1,
-            Feed = 2,
-            Profile = 3,
+            Handbook = 2,
+            Feed = 3,
+            Profile = 4,
         }
 
         public enum MediaTypes

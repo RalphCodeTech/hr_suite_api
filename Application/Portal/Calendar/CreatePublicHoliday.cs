@@ -8,7 +8,7 @@ using Persistence;
 
 namespace Application.Portal.Calendar
 {
-    public class UpsertPublicHoliday
+    public class CreatePublicHoliday
     {
         public class Command : IRequest<Result<string>>
         {

@@ -99,8 +99,14 @@ namespace Infrastructure.Files
         private async Task<FilesStatus> UploadPartialFileAsync(IFormFile file, string attachmentType)
         {
             var inputStream = file.OpenReadStream();
-            var RandomFileName = Path.GetRandomFileName();
-            var FileNameWithExt = RandomFileName + "." + Path.GetExtension(file.FileName);
+
+            string RandomFileName = attachmentType == SD.AttachmentTypes.Handbook.ToString()
+                ? Path.GetFileNameWithoutExtension(file.FileName)
+                : Path.GetRandomFileName();
+
+            string FileNameWithExt = attachmentType == SD.AttachmentTypes.Handbook.ToString()
+                ? RandomFileName + Path.GetExtension(file.FileName)
+                : RandomFileName + "." + Path.GetExtension(file.FileName);
 
             string OriginalImagePath = StorageRoot + "\\" + FileNameWithExt;
             string OriginalFileURL = FileDirectoryURL + "/" + FileNameWithExt;
