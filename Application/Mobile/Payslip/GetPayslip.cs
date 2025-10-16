@@ -32,7 +32,7 @@ namespace Application.Mobile.Payslip
                                                                            {
                                                                                Transportation = x.Transportation,
                                                                                ExpenseLivingConditions = x.ExpenseLivingConditions,
-                                                                               FamilyAllownces = x.FamilyAllownces,
+                                                                               FamilyAllowances = x.FamilyAllownces,
                                                                                IncomeTax = x.IncomeTax,
                                                                                NSSF = x.NSSF,
                                                                                SalaryLBP = x.SalaryLBP,

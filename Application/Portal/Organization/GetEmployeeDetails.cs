@@ -34,7 +34,7 @@ namespace Application.Portal.Organization
                         Email = p.Email,
                         Position = p.Position,
                         Department = p.Department.Name,
-                        Manager = $"{p.Manager.FirstName} {p.Manager.LastName}",
+                        Manager = p.Manager.FirstName == null ? string.Empty : $"{p.Manager.FirstName} {p.Manager.LastName}",
                         ContractStartDate = p.ContractStartDate,
                         ProfilePicture = _context.RecordsAttachments
                                                 .Where(a => a.RecordId == p.Id && a.AttachmentTypeId == "Profile")

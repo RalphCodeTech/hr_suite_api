@@ -63,7 +63,7 @@ namespace Application.Mobile.Attachments
 
                         _fileAccessor.DeleteFile(recordAttachment.FilePath);
                         _context.RecordsAttachments.Remove(recordAttachment);
-                        await _context.SaveChangesAsync();
+                        await _context.SaveChangesAsync(cancellationToken);
 
                         var imageDtoResult = await _fileAccessor.AddRecordAttachments(uploadAttachments);
 

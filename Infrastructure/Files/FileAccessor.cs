@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Persistence;
+using Persistence.Helpers;
 using Serilog;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.Processing;
@@ -100,11 +101,11 @@ namespace Infrastructure.Files
         {
             var inputStream = file.OpenReadStream();
 
-            string RandomFileName = attachmentType == SD.AttachmentTypes.Handbook.ToString()
-                ? Path.GetFileNameWithoutExtension(file.FileName)
-                : Path.GetRandomFileName();
+            string RandomFileName = AttachmentHelper.UsesOriginalFileName(attachmentType)
+                                    ? attachmentType.ToLower()
+                                    : Path.GetRandomFileName();
 
-            string FileNameWithExt = attachmentType == SD.AttachmentTypes.Handbook.ToString()
+            string FileNameWithExt = AttachmentHelper.UsesOriginalFileName(attachmentType)
                 ? RandomFileName + Path.GetExtension(file.FileName)
                 : RandomFileName + "." + Path.GetExtension(file.FileName);
 

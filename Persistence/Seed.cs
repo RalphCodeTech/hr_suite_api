@@ -62,16 +62,75 @@ namespace Persistence
                     _ = await context.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT [dbo].[Sys_RequestType] ON");
 
                     List<Sys_RequestType> requestTypes =
-                    [
-                        new Sys_RequestType {Id = 1, Name = "Annual Leave", Description = "Vacation credits are allotted to employees at the beginning of each calendar year (January 1st). Employees are not obliged to use their vacation credits in any given year but credits more than two years old are cancelled at the end of every calendar year"},
-                        new Sys_RequestType {Id = 2, Name = "Sick Leave", Description = "Sick leaves are given based on a medical report when the absence exceeds two days. If the sick leave exceeds one month of absenteeism, the remainder of absence will be deducted from the annual leave or will be considered unpaid leave."},
-                        new Sys_RequestType {Id = 3, Name = "Unpaid Leave", Description = "Employees can ask for an unpaid vacation for a maximum 1 month provided they get the approval of both the General Management and the Human Resource Department."},
-                        new Sys_RequestType {Id = 4, Name = "Marriage Leave", Description = "Description Marriage"},
-                        new Sys_RequestType {Id = 5, Name = "Maternity Leave", Description = "test"},
-                        new Sys_RequestType {Id = 6, Name = "Paternity Leave", Description = "test"},
-                        new Sys_RequestType {Id = 7, Name = "Bereavement Leave", Description = "test"},
-                        new Sys_RequestType {Id = 8, Name = "Work From Home", Description = "test"},
-                    ];
+[
+                    new Sys_RequestType
+                    {
+                        Id = 1,
+                        Name = "Annual Leave",
+                        Description = "Vacation credits are allotted to employees at the beginning of each calendar year (January 1st). Employees are encouraged to plan their vacations in advance. Unused vacation credits may be carried over for up to two years, after which they will be forfeited."
+                    },
+                    new Sys_RequestType
+                    {
+                        Id = 2,
+                        Name = "Sick Leave",
+                        Description = "Sick leave is granted to employees based on a valid medical report. Absences exceeding two consecutive days require submission of a medical certificate. If the sick leave period exceeds one month, the additional days will be deducted from the employee’s annual leave balance or considered unpaid."
+                    },
+                    new Sys_RequestType
+                    {
+                        Id = 3,
+                        Name = "Unpaid Leave",
+                        Description = "Employees may request unpaid leave for personal or family reasons for a maximum duration of one month, subject to prior approval from both the General Management and the Human Resources Department."
+                    },
+                    new Sys_RequestType
+                    {
+                        Id = 4,
+                        Name = "Marriage Leave",
+                        Description = "Employees who are getting married are entitled to a special paid leave to celebrate their marriage. The duration and eligibility are determined according to company policy."
+                    },
+                    new Sys_RequestType
+                    {
+                        Id = 5,
+                        Name = "Maternity Leave",
+                        Description = "Female employees are entitled to maternity leave as per labor laws. The leave period covers pre- and post-delivery days, allowing sufficient time for recovery and care of the newborn."
+                    },
+                    new Sys_RequestType
+                    {
+                        Id = 6,
+                        Name = "Paternity Leave",
+                        Description = "Male employees are entitled to paternity leave upon the birth of their child. This leave enables the employee to support their partner and participate in the care of the newborn."
+                    },
+                    new Sys_RequestType
+                    {
+                        Id = 7,
+                        Name = "Bereavement Leave",
+                        Description = "Bereavement leave is granted to employees in the unfortunate event of the death of an immediate family member. The number of leave days depends on the relationship to the deceased."
+                    },
+                    new Sys_RequestType
+                    {
+                        Id = 8,
+                        Name = "Work From Home",
+                        Description = "Employees may request to work from home on specific days, subject to managerial approval. Work-from-home arrangements are based on role suitability and business needs."
+                    },
+                    new Sys_RequestType
+                    {
+                        Id = 9,
+                        Name = "Business Trip",
+                        Description = "Business trip leave is granted when an employee is required to travel for official company duties such as meetings, training, or conferences. All travel must be pre-approved by management."
+                    },
+                    new Sys_RequestType
+                    {
+                        Id = 10,
+                        Name = "Educational",
+                        Description = "Employees pursuing higher education or attending professional training programs may apply for educational leave. Approval depends on the relevance of the program to the employee’s role and organizational goals."
+                    },
+                    new Sys_RequestType
+                    {
+                        Id = 11,
+                        Name = "Wedding",
+                        Description = "Employees who are getting married are entitled to seven (7) consecutive calendar days of paid leave for their own wedding. This leave must be taken within one month of the wedding date and approved in advance."
+                    },
+                ];
+
 
                     context.Sys_RequestType.AddRange(requestTypes);
                     context.SaveChanges();
@@ -189,7 +248,8 @@ namespace Persistence
                         new Sys_AttachmentType {Type = "AdditionalDocuments", Dimensions = null, ThumbnailDimensions = null},
                         new Sys_AttachmentType {Type = "Feed", Dimensions = null, ThumbnailDimensions = null},
                         new Sys_AttachmentType {Type = "Profile", Dimensions = null, ThumbnailDimensions = null},
-                        new Sys_AttachmentType {Type = "CorporateDocument", Dimensions = null, ThumbnailDimensions = null}
+                        new Sys_AttachmentType {Type = "Handbook", Dimensions = null, ThumbnailDimensions = null},
+                        new Sys_AttachmentType {Type = "Procedures", Dimensions = null, ThumbnailDimensions = null}
                     ];
 
                     context.Sys_AttachmentTypes.AddRange(attachmentTypes);

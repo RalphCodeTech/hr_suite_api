@@ -44,4 +44,9 @@ namespace Application.DTOs
         public string? HrNotes { get; set; }
         public string DocumentUrl { get; set; }
     }
+
+    public class RequestDetailsPortalDto : RequestDetailsDto
+    {
+        public string RequestorEmail { get; set; }
+    }
 }

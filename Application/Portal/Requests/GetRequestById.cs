@@ -10,12 +10,12 @@ namespace Application.Portal.Requests
 {
     public class GetRequestById
     {
-        public class Query : IRequest<Result<RequestDetailsDto>>
+        public class Query : IRequest<Result<RequestDetailsPortalDto>>
         {
             public int Id { get; set; }
         }
 
-        public class Handler : IRequestHandler<Query, Result<RequestDetailsDto>>
+        public class Handler : IRequestHandler<Query, Result<RequestDetailsPortalDto>>
         {
             private readonly DataContext _context;
             public Handler(DataContext dataContext)
@@ -23,7 +23,7 @@ namespace Application.Portal.Requests
                 _context = dataContext;
             }
 
-            public async Task<Result<RequestDetailsDto>> Handle(Query request, CancellationToken cancellationToken)
+            public async Task<Result<RequestDetailsPortalDto>> Handle(Query request, CancellationToken cancellationToken)
             {
                 string attachment = await _context.RecordsAttachments
                     .Where(x => x.AttachmentTypeId == SD.AttachmentTypes.AdditionalDocuments.ToString() && x.RecordId == request.Id)
@@ -33,7 +33,7 @@ namespace Application.Portal.Requests
                 var userrequest = await _context.Requests
                                             .Where(x => x.Id == request.Id)
                                             .Include(x => x.Profile)
-                                            .Select(x => new RequestDetailsDto
+                                            .Select(x => new RequestDetailsPortalDto
                                             {
                                                 Id = x.Id,
                                                 Requestor = $"{x.Profile.FirstName} {x.Profile.LastName}",
@@ -43,6 +43,8 @@ namespace Application.Portal.Requests
                                                 ToDate = x.ToDate,
                                                 RequestDate = x.RequestDate,
                                                 TotalDays = x.TotalDays,
+                                                CreatedDate = x.CreatedDate,
+                                                RequestorEmail = x.Profile.Email,
                                                 HrResponseDate = x.HrResponseDate,
                                                 ManagerResponseDate = x.ManagerResponseDate,
                                                 Notes = x.Notes ?? string.Empty,
@@ -55,9 +57,9 @@ namespace Application.Portal.Requests
 
                 if (userrequest == null)
                 {
-                    return Result<RequestDetailsDto>.Failure("Couldn't fetch your requests.");
+                    return Result<RequestDetailsPortalDto>.Failure("Couldn't fetch your requests.");
                 }
-                return Result<RequestDetailsDto>.Success(userrequest);
+                return Result<RequestDetailsPortalDto>.Success(userrequest);
 
             }
 

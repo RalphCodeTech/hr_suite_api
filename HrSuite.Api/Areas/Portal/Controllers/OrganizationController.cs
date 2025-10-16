@@ -67,12 +67,9 @@ namespace HrSuite.Api.Areas.Portal.Controllers
         }
 
         [AllowAnonymous]
-        [HttpPost("upload-handbook")]
-        public async Task<IActionResult> UploadHandbook()
+        [HttpPost("upload-document")]
+        public async Task<IActionResult> UploadHandbook([FromForm] IFormFile file, [FromForm] string type)
         {
-            var form = await Request.ReadFormAsync();
-            var file = form.Files?.FirstOrDefault(f => f.Name == "file");
-
             if (file == null || file.Length == 0)
                 return BadRequest("The file field is required.");
 
@@ -98,7 +95,7 @@ namespace HrSuite.Api.Areas.Portal.Controllers
             {
                 Id = attachmentId,
                 FileUrl = "",
-                AttachmentType = "Handbook",
+                AttachmentType = type,
                 RecordId = 0,
                 RecordTypeId = 0,
             };
