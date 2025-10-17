@@ -29,7 +29,7 @@ namespace Application.Portal.Requests
                 var requests = await _context.Requests.Where(x => x.Profile.AppUserId == request.Id)
                                                             .Include(x => x.RequestType)
                                                             .Include(x => x.Profile)
-                                                            .OrderByDescending(x => x.FromDate)
+                                                            .OrderByDescending(x => x.CreatedDate)
                                                             .Select(x => new MyRequestsDto
                                                             {
                                                                 Id = x.Id,

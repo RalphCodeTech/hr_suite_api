@@ -14,7 +14,8 @@
             Accepted = 1,
             Pending = 2,
             Rejected = 3,
-            Canceled = 4
+            Canceled = 4,
+            NoDecision = 5
         }
 
         public enum CalendarEventType
@@ -33,15 +34,21 @@
             Maternity = 5,
             Paternity = 6,
             Bereavement = 7,
-            WorkFromHome = 8
+            WorkFromHome = 8,
+            BusinessTrip = 9,
+            Educational = 10,
+            Wedding = 11,
+            NSSFStatement = 12,
+            Attestation = 13
         }
 
         public enum AttachmentTypes
         {
             AdditionalDocuments = 1,
             Handbook = 2,
-            Feed = 3,
-            Profile = 4,
+            Procedure = 3,
+            Feed = 4,
+            Profile = 5,
         }
 
         public enum MediaTypes

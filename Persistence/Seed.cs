@@ -129,6 +129,18 @@ namespace Persistence
                         Name = "Wedding",
                         Description = "Employees who are getting married are entitled to seven (7) consecutive calendar days of paid leave for their own wedding. This leave must be taken within one month of the wedding date and approved in advance."
                     },
+                    new Sys_RequestType
+                    {
+                        Id = 12,
+                        Name = "NSSF Statement",
+                        Description = "Employees may request an official NSSF statement for administrative or personal purposes. This request will be processed through the HR department."
+                    },
+                    new Sys_RequestType
+                    {
+                        Id = 13,
+                        Name = "Attestation",
+                        Description = "Employees can request an attestation letter (e.g., employment, salary, or experience) issued by the HR department for official documentation needs."
+                    }
                 ];
 
 
@@ -160,7 +172,8 @@ namespace Persistence
                         new Sys_Status {Id = 1, Name = "Accepted"},
                         new Sys_Status {Id = 2, Name = "Pending"},
                         new Sys_Status {Id = 3, Name = "Rejected"},
-                        new Sys_Status {Id = 4, Name = "Canceled"}
+                        new Sys_Status {Id = 4, Name = "Canceled"},
+                        new Sys_Status {Id = 5, Name = "NoDecision"}
                     ];
 
                     context.Sys_Statuses.AddRange(statusTypes);

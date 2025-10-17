@@ -69,40 +69,41 @@ namespace HrSuite.Api.Areas.Portal.Controllers
                 if (string.IsNullOrWhiteSpace(requestDtoJson))
                     return BadRequest("Request data is missing.");
 
-                var RequestDto = JsonConvert.DeserializeObject<CreateRequestDto>(requestDtoJson);
+                var requestDto = JsonConvert.DeserializeObject<CreateRequestDto>(requestDtoJson);
 
-                if (RequestDto == null)
+                if (requestDto == null)
                     return BadRequest("Invalid request data format.");
 
-                FileDto? imageDto = null;
-                IFormFile? file = null;
+                IFormFile? file = form.Files?.FirstOrDefault();
+                FileDto? fileDto = null;
 
-                if (RequestDto.RequestTypeId == (int)SD.RequestTypes.Sick)
+                if (file != null)
                 {
-                    file = form.Files?.FirstOrDefault();
-                    var imageDtoJson = form["requestDto"];
-
-                    if (!string.IsNullOrWhiteSpace(imageDtoJson))
+                    var fileDtoJson = form["file"];
+                    if (!string.IsNullOrWhiteSpace(fileDtoJson))
                     {
-                        imageDto = JsonConvert.DeserializeObject<FileDto>(imageDtoJson);
+                        fileDto = JsonConvert.DeserializeObject<FileDto>(fileDtoJson);
+                    }
+                    else
+                    {
+                        fileDto = new FileDto();
                     }
                 }
 
-                var result = await Mediator.Send(new CreateRequest.Command { requestDto = RequestDto });
+                var result = await Mediator.Send(new CreateRequest.Command { requestDto = requestDto });
 
                 if (!result.IsSuccess || result?.Value == null)
-                {
                     return BadRequest("Couldn't create request");
-                }
 
-                if (RequestDto.RequestTypeId == (int)SD.RequestTypes.Sick && imageDto != null && file != null)
+                if (file != null && fileDto != null)
                 {
-                    imageDto.RecordId = result.Value;
-                    return HandleResult(await Mediator.Send(new AddOrUpdateRecordAttachments.Command
+                    fileDto.RecordId = result.Value;
+                    var attachmentResult = await Mediator.Send(new AddOrUpdateRecordAttachments.Command
                     {
-                        FileDto = imageDto,
+                        FileDto = fileDto,
                         FormFile = new List<IFormFile> { file }
-                    }));
+                    });
+                    return HandleResult(attachmentResult);
                 }
 
                 return Ok(new { RequestId = result.Value, Message = "Request created successfully" });

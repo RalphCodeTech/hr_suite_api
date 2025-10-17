@@ -41,7 +41,7 @@ namespace Application.Portal.Requests
                          x.ManagerStatusId == (int)SD.RequestStatus.Pending)
 
                         || (isAdmin &&
-                            x.ManagerStatusId == (int)SD.RequestStatus.Accepted &&
+                            (x.ManagerStatusId == (int)SD.RequestStatus.Accepted || x.ManagerStatusId == (int)SD.RequestStatus.NoDecision) &&
                             x.HrStatusId == (int)SD.RequestStatus.Pending)
                     );
 

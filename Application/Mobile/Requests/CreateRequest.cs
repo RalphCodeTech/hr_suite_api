@@ -46,13 +46,43 @@ namespace Application.Mobile.Requests
 
                         if (wfhWeeklyLimit > 0)
                         {
-                            bool exceedsWeeklyLimit = CheckWeeklyWfhLimit(
-                                request.requestDto.FromDate,
-                                request.requestDto.ToDate,
-                                request.requestDto.IsFromHalfDay,
-                                request.requestDto.IsToHalfDay,
-                                wfhWeeklyLimit
-                            );
+                            var existingRequests = await _context.Requests
+                                .Where(r =>
+                                    r.ProfileId == request.requestDto.ProfileId &&
+                                    r.RequestTypeId == (int)SD.RequestTypes.WorkFromHome &&
+                                    (
+                                        (r.FromDate <= request.requestDto.ToDate && r.ToDate >= request.requestDto.FromDate)
+                                    ))
+                                .ToListAsync(cancellationToken);
+
+                            var wfhDays = new List<(DateTime date, bool isHalfDay)>();
+
+                            foreach (var req in existingRequests)
+                            {
+                                var date = req.FromDate.Date;
+                                while (date <= req.ToDate.Date)
+                                {
+                                    bool isHalfDay =
+                                        (date == req.FromDate.Date && req.IsFromHalfDay) ||
+                                        (date == req.ToDate.Date && req.IsToHalfDay);
+
+                                    wfhDays.Add((date, isHalfDay));
+                                    date = date.AddDays(1);
+                                }
+                            }
+
+                            var newDate = request.requestDto.FromDate.Date;
+                            while (newDate <= request.requestDto.ToDate.Date)
+                            {
+                                bool isHalfDay =
+                                    (newDate == request.requestDto.FromDate.Date && request.requestDto.IsFromHalfDay) ||
+                                    (newDate == request.requestDto.ToDate.Date && request.requestDto.IsToHalfDay);
+
+                                wfhDays.Add((newDate, isHalfDay));
+                                newDate = newDate.AddDays(1);
+                            }
+
+                            bool exceedsWeeklyLimit = CheckWeeklyWfhLimit(wfhDays, wfhWeeklyLimit);
 
                             if (exceedsWeeklyLimit)
                             {
@@ -67,17 +97,23 @@ namespace Application.Mobile.Requests
                         }
                     }
 
+                    if(request.requestDto.RequestTypeId == (int)SD.RequestTypes.NSSFStatement || request.requestDto.RequestTypeId == (int)SD.RequestTypes.Attestation)
+                    {
+                        managerStatusId = (int)SD.RequestStatus.NoDecision;
+                    }
+
                     var newRequest = new Request
                     {
                         ProfileId = request.requestDto.ProfileId,
                         FromDate = request.requestDto.FromDate,
                         ToDate = request.requestDto.ToDate,
-                        TotalDays = Math.Round(
-                                    (decimal)(
-                                        (request.requestDto.ToDate.Date - request.requestDto.FromDate.Date).TotalDays + 1
-                                        - (request.requestDto.IsFromHalfDay ? 0.5 : 0)
-                                        - (request.requestDto.IsToHalfDay ? 0.5 : 0)
-                                    ), 1),
+                        TotalDays = request.requestDto.RequestTypeId != (int)SD.RequestTypes.NSSFStatement &&
+                                    request.requestDto.RequestTypeId != (int)SD.RequestTypes.Attestation ? Math.Round(
+                            (decimal)(
+                                (request.requestDto.ToDate.Date - request.requestDto.FromDate.Date).TotalDays + 1
+                                - (request.requestDto.IsFromHalfDay ? 0.5 : 0)
+                                - (request.requestDto.IsToHalfDay ? 0.5 : 0)
+                            ), 1) : 0,
                         RequestDate = request.requestDto.RequestDate,
                         ManagerStatusId = managerStatusId,
                         HrStatusId = hrStatusId,
@@ -101,49 +137,28 @@ namespace Application.Mobile.Requests
                 }
             }
 
-            private static bool CheckWeeklyWfhLimit(DateTime fromDate, DateTime toDate, bool isFromHalfDay, bool isToHalfDay, int weeklyLimit)
+
+            private static bool CheckWeeklyWfhLimit(List<(DateTime date, bool isHalfDay)> wfhDays, int weeklyLimit)
             {
-                var currentDate = fromDate.Date;
-                var endDate = toDate.Date;
+                var weeklyTotals = new Dictionary<DateTime, decimal>();
 
-                var weeklyDays = new Dictionary<DateTime, decimal>();
-
-                while (currentDate <= endDate)
+                foreach (var (date, isHalfDay) in wfhDays)
                 {
-                    var dayOfWeek = (int)currentDate.DayOfWeek;
+                    var dayOfWeek = (int)date.DayOfWeek;
                     var daysToSubtract = dayOfWeek == 0 ? 6 : dayOfWeek - 1;
-                    var weekStart = currentDate.AddDays(-daysToSubtract);
+                    var weekStart = date.AddDays(-daysToSubtract).Date;
 
-                    decimal daysToAdd = 1.0m;
+                    decimal daysToAdd = isHalfDay ? 0.5m : 1.0m;
 
-                    if (currentDate == fromDate.Date && isFromHalfDay)
-                    {
-                        daysToAdd = 0.5m;
-                    }
-                    else if (currentDate == endDate && isToHalfDay)
-                    {
-                        daysToAdd = 0.5m;
-                    }
+                    if (!weeklyTotals.ContainsKey(weekStart))
+                        weeklyTotals[weekStart] = 0;
 
-                    if (!weeklyDays.ContainsKey(weekStart))
-                    {
-                        weeklyDays[weekStart] = 0;
-                    }
-                    weeklyDays[weekStart] += daysToAdd;
-
-                    currentDate = currentDate.AddDays(1);
+                    weeklyTotals[weekStart] += daysToAdd;
                 }
 
-                foreach (var weekTotal in weeklyDays.Values)
-                {
-                    if (weekTotal > weeklyLimit)
-                    {
-                        return true;
-                    }
-                }
-
-                return false;
+                return weeklyTotals.Values.Any(total => total > weeklyLimit);
             }
+
 
 
         }
