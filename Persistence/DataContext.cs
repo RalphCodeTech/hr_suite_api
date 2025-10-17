@@ -25,6 +25,7 @@ namespace Persistence
         public DbSet<Sys_MediaType> Sys_MediaTypes { get; set; }
         public DbSet<RequestRecurrenceDay> RequestRecurrenceDays { get; set; }
         public DbSet<Feed> Feeds { get; set; }
+        public DbSet<NotificationToken> NotificationTokens { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -47,6 +48,16 @@ namespace Persistence
                 .WithMany() // no longer .WithMany(s => s.HrRequests)
                 .HasForeignKey(r => r.HrStatusId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<NotificationToken>()
+                .HasOne(nt => nt.AppUser)
+                .WithMany()
+                .HasForeignKey(nt => nt.AppUserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            builder.Entity<NotificationToken>()
+                .HasIndex(nt => new { nt.AppUserId, nt.FcmToken })
+                .IsUnique();
         }
 
     }

@@ -1,6 +1,7 @@
 ﻿using Application.DTOs;
 using Application.Mobile.Accounts;
 using Application.Mobile.Attachments;
+using Application.Mobile.Notifications;
 using Azure.Core;
 using Domain;
 using MediatR;
@@ -85,7 +86,19 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
             }
         }
 
+        [AllowAnonymous]
+        [HttpPost("register-notification-token")]
+        public async Task<IActionResult> RegisterNotificationToken(RegisterNotificationTokenDto dto)
+        {
+            return HandleResult(await Mediator.Send(new RegisterToken.Command { TokenDto = dto }));
+        }
 
+        [AllowAnonymous]
+        [HttpPost("unregister-notification-token")]
+        public async Task<IActionResult> UnregisterNotificationToken(UnregisterNotificationTokenDto dto)
+        {
+            return HandleResult(await Mediator.Send(new UnregisterToken.Command { TokenDto = dto }));
+        }
 
     }
 }
