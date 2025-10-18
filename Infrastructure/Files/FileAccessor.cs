@@ -1,6 +1,6 @@
 ﻿using Application.DTOs;
 using Application.Files;
-using Application.Interfaces;
+using Application.Abstraction;
 using Domain;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;

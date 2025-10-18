@@ -58,6 +58,7 @@ namespace Application.Mobile.Notifications
                     var notificationToken = new NotificationToken
                     {
                         AppUserId = profile.AppUserId,
+                        ProfileId = request.TokenDto.ProfileId,
                         FcmToken = request.TokenDto.FcmToken,
                         Platform = request.TokenDto.Platform.ToLower(),
                         RegisteredAt = DateTime.UtcNow,

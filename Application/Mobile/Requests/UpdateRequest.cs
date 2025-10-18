@@ -1,14 +1,8 @@
 ﻿using Application.Core;
 using Application.DTOs;
-using Application.Files;
-using Application.Interfaces;
-using Domain;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Localization;
 using Persistence;
-using Serilog;
-using System.Globalization;
 using Utilities;
 
 namespace Application.Mobile.Requests
@@ -81,7 +75,7 @@ namespace Application.Mobile.Requests
                         return Result<int>.Success(1);
                     }
 
-                    
+
                     ExistingRequest.ManagerStatusId = request.RequestDto.IsApproved ? (int)SD.RequestStatus.Accepted : (int)SD.RequestStatus.Rejected;
                     ExistingRequest.Notes = request.RequestDto.Comment;
 

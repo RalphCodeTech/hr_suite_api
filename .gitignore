@@ -34,3 +34,4 @@ artifacts/
 secrets.json
 
 .vs
+**/firebase-service-account.json

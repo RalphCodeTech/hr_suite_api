@@ -1,12 +1,9 @@
 ﻿using Application.Core;
 using Application.DTOs;
-using Application.Interfaces;
 using Domain;
 using MediatR;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
-using System.Linq;
 
 namespace Application.Portal.Payslip
 {

@@ -1,12 +1,10 @@
-﻿using Application.Core;
+﻿using Application.Abstraction;
+using Application.Core;
 using Application.DTOs;
 using Application.Files;
-using Application.Interfaces;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Localization;
 using Persistence;
-using Serilog;
 
 namespace Application.Mobile.Attachments
 {

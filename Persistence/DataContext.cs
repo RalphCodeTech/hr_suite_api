@@ -58,6 +58,16 @@ namespace Persistence
             builder.Entity<NotificationToken>()
                 .HasIndex(nt => new { nt.AppUserId, nt.FcmToken })
                 .IsUnique();
+
+            builder.Entity<NotificationToken>()
+                .HasOne(nt => nt.Profile)
+                .WithMany()
+                .HasForeignKey(nt => nt.ProfileId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<NotificationToken>()
+                .HasIndex(nt => new { nt.ProfileId, nt.FcmToken })
+                .IsUnique();
         }
 
     }

@@ -1,4 +1,4 @@
-﻿using Application.Interfaces;
+﻿using Application.Abstraction;
 using Domain;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;

@@ -1,6 +1,6 @@
 using Application.Core;
 using Application.DTOs;
-using Application.Interfaces;
+using Application.Abstraction;
 using Domain;
 using MediatR;
 using Microsoft.AspNetCore.Identity;

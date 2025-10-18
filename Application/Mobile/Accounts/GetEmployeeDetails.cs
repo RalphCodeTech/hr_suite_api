@@ -1,15 +1,8 @@
 ﻿using Application.Core;
 using Application.DTOs;
-using Application.Interfaces;
-using Domain;
 using MediatR;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Localization;
 using Persistence;
-using Serilog;
-using System.Net.Mail;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Application.Mobile.Accounts
 {

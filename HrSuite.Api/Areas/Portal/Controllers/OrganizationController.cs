@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
+using Utilities;
 
 namespace HrSuite.Api.Areas.Portal.Controllers
 {
@@ -63,7 +64,14 @@ namespace HrSuite.Api.Areas.Portal.Controllers
         [HttpGet("{id}")]
         public async Task<IActionResult> GetEmployeeById(int id)
         {
-            return HandleResult(await Mediator.Send(new GetEmployeeDetails.Query { Id = id }));
+            return HandleResult(await Mediator.Send(new GetEmployeeDetails.Query { UserRole = Role, Id = id }));
+        }
+
+        [AllowAnonymous]
+        [HttpPost("update-employee/{id}")]
+        public async Task<IActionResult> UpdateEmployee(int id, UpdateEmployeeDto dto)
+        {
+            return HandleResult(await Mediator.Send(new UpdateEmployeeDetails.Command { Id = id, Dto = dto }));
         }
 
         [AllowAnonymous]

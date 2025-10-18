@@ -1,14 +1,11 @@
-﻿using Application.Core;
+﻿using Application.Abstraction;
+using Application.Core;
 using Application.DTOs;
-using Application.Files;
-using Application.Interfaces;
+using Application.Mobile.Attachments;
 using Domain;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Localization;
 using Persistence;
-using Serilog;
-using System.Globalization;
 using Utilities;
 
 namespace Application.Mobile.Requests
@@ -17,27 +14,49 @@ namespace Application.Mobile.Requests
     {
         public class Command : IRequest<Result<int>>
         {
-            public CreateRequestDto requestDto;
+            public CreateRequestDto RequestDto { get; set; } = null!;
+            public IFormFile? FormFile { get; set; }
+            public FileDto? FileDto { get; set; }
         }
-
 
         public class Handler : IRequestHandler<Command, Result<int>>
         {
             private readonly DataContext _context;
+            private readonly IMediator _mediator;
+            private readonly IFcmService _fcmService;
 
-            public Handler(DataContext context)
+            public Handler(DataContext context, IMediator mediator, IFcmService fcmService)
             {
                 _context = context;
+                _mediator = mediator;
+                _fcmService = fcmService;
             }
 
             public async Task<Result<int>> Handle(Command request, CancellationToken cancellationToken)
             {
+                await using var transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
+
                 try
                 {
                     int managerStatusId = (int)SD.RequestStatus.Pending;
                     int hrStatusId = (int)SD.RequestStatus.Pending;
 
-                    if (request.requestDto.RequestTypeId == (int)SD.RequestTypes.WorkFromHome)
+                    var profile = await _context.Profiles
+                        .Where(p => p.Id == request.RequestDto.ProfileId)
+                        .FirstOrDefaultAsync(cancellationToken);
+
+                    if (profile == null)
+                    {
+                        return Result<int>.Failure("Couldn't find profile");
+                    }
+
+
+                    var fcmtoken = await _context.NotificationTokens
+                        .Where(nt => nt.ProfileId == profile.ManagerId)
+                        .Select(nt => nt.FcmToken)
+                        .FirstOrDefaultAsync( cancellationToken);
+
+                    if (request.RequestDto.RequestTypeId == (int)SD.RequestTypes.WorkFromHome)
                     {
                         var wfhWeeklyLimit = await _context.CorporateEntities
                             .Where(x => x.Id == 1)
@@ -48,11 +67,9 @@ namespace Application.Mobile.Requests
                         {
                             var existingRequests = await _context.Requests
                                 .Where(r =>
-                                    r.ProfileId == request.requestDto.ProfileId &&
+                                    r.ProfileId == request.RequestDto.ProfileId &&
                                     r.RequestTypeId == (int)SD.RequestTypes.WorkFromHome &&
-                                    (
-                                        (r.FromDate <= request.requestDto.ToDate && r.ToDate >= request.requestDto.FromDate)
-                                    ))
+                                    (r.FromDate <= request.RequestDto.ToDate && r.ToDate >= request.RequestDto.FromDate))
                                 .ToListAsync(cancellationToken);
 
                             var wfhDays = new List<(DateTime date, bool isHalfDay)>();
@@ -71,12 +88,12 @@ namespace Application.Mobile.Requests
                                 }
                             }
 
-                            var newDate = request.requestDto.FromDate.Date;
-                            while (newDate <= request.requestDto.ToDate.Date)
+                            var newDate = request.RequestDto.FromDate.Date;
+                            while (newDate <= request.RequestDto.ToDate.Date)
                             {
                                 bool isHalfDay =
-                                    (newDate == request.requestDto.FromDate.Date && request.requestDto.IsFromHalfDay) ||
-                                    (newDate == request.requestDto.ToDate.Date && request.requestDto.IsToHalfDay);
+                                    (newDate == request.RequestDto.FromDate.Date && request.RequestDto.IsFromHalfDay) ||
+                                    (newDate == request.RequestDto.ToDate.Date && request.RequestDto.IsToHalfDay);
 
                                 wfhDays.Add((newDate, isHalfDay));
                                 newDate = newDate.AddDays(1);
@@ -84,12 +101,7 @@ namespace Application.Mobile.Requests
 
                             bool exceedsWeeklyLimit = CheckWeeklyWfhLimit(wfhDays, wfhWeeklyLimit);
 
-                            if (exceedsWeeklyLimit)
-                            {
-                                managerStatusId = (int)SD.RequestStatus.Pending;
-                                hrStatusId = (int)SD.RequestStatus.Pending;
-                            }
-                            else
+                            if (!exceedsWeeklyLimit)
                             {
                                 managerStatusId = (int)SD.RequestStatus.Accepted;
                                 hrStatusId = (int)SD.RequestStatus.Accepted;
@@ -97,46 +109,71 @@ namespace Application.Mobile.Requests
                         }
                     }
 
-                    if(request.requestDto.RequestTypeId == (int)SD.RequestTypes.NSSFStatement || request.requestDto.RequestTypeId == (int)SD.RequestTypes.Attestation)
+                    if (request.RequestDto.RequestTypeId == (int)SD.RequestTypes.NSSFStatement ||
+                        request.RequestDto.RequestTypeId == (int)SD.RequestTypes.Attestation)
                     {
                         managerStatusId = (int)SD.RequestStatus.NoDecision;
                     }
 
                     var newRequest = new Request
                     {
-                        ProfileId = request.requestDto.ProfileId,
-                        FromDate = request.requestDto.FromDate,
-                        ToDate = request.requestDto.ToDate,
-                        TotalDays = request.requestDto.RequestTypeId != (int)SD.RequestTypes.NSSFStatement &&
-                                    request.requestDto.RequestTypeId != (int)SD.RequestTypes.Attestation ? Math.Round(
-                            (decimal)(
-                                (request.requestDto.ToDate.Date - request.requestDto.FromDate.Date).TotalDays + 1
-                                - (request.requestDto.IsFromHalfDay ? 0.5 : 0)
-                                - (request.requestDto.IsToHalfDay ? 0.5 : 0)
-                            ), 1) : 0,
-                        RequestDate = request.requestDto.RequestDate,
+                        ProfileId = request.RequestDto.ProfileId,
+                        FromDate = request.RequestDto.FromDate,
+                        ToDate = request.RequestDto.ToDate,
+                        TotalDays = request.RequestDto.RequestTypeId != (int)SD.RequestTypes.NSSFStatement &&
+                                    request.RequestDto.RequestTypeId != (int)SD.RequestTypes.Attestation
+                            ? Math.Round(
+                                (decimal)((request.RequestDto.ToDate.Date - request.RequestDto.FromDate.Date).TotalDays + 1
+                                    - (request.RequestDto.IsFromHalfDay ? 0.5 : 0)
+                                    - (request.RequestDto.IsToHalfDay ? 0.5 : 0)), 1)
+                            : 0,
+                        RequestDate = request.RequestDto.RequestDate,
                         ManagerStatusId = managerStatusId,
                         HrStatusId = hrStatusId,
-                        HrResponseDate = request.requestDto.HrResponseDate,
-                        ManagerResponseDate = request.requestDto.ManagerResponseDate,
-                        Notes = request.requestDto.Notes,
-                        HrNotes = request.requestDto.HrNotes,
-                        RequestTypeId = request.requestDto.RequestTypeId,
-                        IsFromHalfDay = request.requestDto.IsFromHalfDay,
-                        IsToHalfDay = request.requestDto.IsToHalfDay,
+                        HrResponseDate = request.RequestDto.HrResponseDate,
+                        ManagerResponseDate = request.RequestDto.ManagerResponseDate,
+                        Notes = request.RequestDto.Notes,
+                        HrNotes = request.RequestDto.HrNotes,
+                        RequestTypeId = request.RequestDto.RequestTypeId,
+                        IsFromHalfDay = request.RequestDto.IsFromHalfDay,
+                        IsToHalfDay = request.RequestDto.IsToHalfDay,
                     };
 
                     _context.Requests.Add(newRequest);
                     await _context.SaveChangesAsync(cancellationToken);
 
+                    if (request.FormFile != null && request.FileDto != null)
+                    {
+                        request.FileDto.RecordId = newRequest.Id;
+
+                        var attachmentResult = await _mediator.Send(new AddOrUpdateRecordAttachments.Command
+                        {
+                            FileDto = request.FileDto,
+                            FormFile = new List<IFormFile> { request.FormFile }
+                        }, cancellationToken);
+
+                        if (!attachmentResult.IsSuccess)
+                        {
+                            await transaction.RollbackAsync(cancellationToken);
+                            return Result<int>.Failure(attachmentResult.Error);
+                        }
+                    }
+
+                    await transaction.CommitAsync(cancellationToken);
+
+                    if(fcmtoken != null && profile != null)
+                    {
+                        await _fcmService.SendNotificationAsync(fcmtoken, "New Request", $"You have received a request from {profile.FirstName} {profile.LastName}");
+                    }
+
                     return Result<int>.Success(newRequest.Id);
                 }
                 catch (Exception ex)
                 {
+                    await transaction.RollbackAsync(cancellationToken);
                     return Result<int>.Failure($"Failed to create request: {ex.Message}");
                 }
             }
-
 
             private static bool CheckWeeklyWfhLimit(List<(DateTime date, bool isHalfDay)> wfhDays, int weeklyLimit)
             {
@@ -158,9 +195,7 @@ namespace Application.Mobile.Requests
 
                 return weeklyTotals.Values.Any(total => total > weeklyLimit);
             }
-
-
-
         }
     }
+
 }

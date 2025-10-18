@@ -2,7 +2,7 @@
 using Application.Files;
 using Domain;
 
-namespace Application.Interfaces
+namespace Application.Abstraction
 {
     public interface IFileAccessor
     {

@@ -1,8 +1,7 @@
-﻿using HrSuite.Api.Services;
-using Application.Interfaces;
+﻿using Application.Abstraction;
 using Domain;
+using HrSuite.Api.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using Persistence;

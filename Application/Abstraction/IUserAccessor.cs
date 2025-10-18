@@ -1,4 +1,4 @@
-﻿namespace Application.Interfaces
+﻿namespace Application.Abstraction
 {
     public interface IUserAccessor
     {

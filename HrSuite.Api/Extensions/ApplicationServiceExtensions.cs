@@ -1,12 +1,13 @@
 ﻿using HrSuite.Api.Services;
 using Application.Core;
-using Application.Interfaces;
 //using Infrastructure.Files;
 using Infrastructure.Security;
 using Infrastructure.Files;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 using Application.WeatherForecast;
+using Application.Abstraction;
+using Infrastructure.Firebase.Notifications;
 namespace HrSuite.Api.Extensions
 {
     public static class ApplicationServiceExtensions
@@ -89,6 +90,7 @@ namespace HrSuite.Api.Extensions
 
             services.AddScoped<IUserAccessor, UserAccessor>();
             services.AddScoped<IFileAccessor, FileAccessor>();
+            services.AddHttpClient<IFcmService, FcmService>();
 
             //services.AddLocalization(options => options.ResourcesPath = "Resources");
 

@@ -57,47 +57,38 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
             try
             {
                 var form = await Request.ReadFormAsync();
-                var requestDtoJson = form["requestDto"];
 
+                // Deserialize the request DTO
+                var requestDtoJson = form["requestDto"];
                 if (string.IsNullOrWhiteSpace(requestDtoJson))
                     return BadRequest("Request data is missing.");
 
                 var requestDto = JsonConvert.DeserializeObject<CreateRequestDto>(requestDtoJson);
-
                 if (requestDto == null)
                     return BadRequest("Invalid request data format.");
 
+                // Check if a file was uploaded
                 IFormFile? file = form.Files?.FirstOrDefault();
                 FileDto? fileDto = null;
 
                 if (file != null)
                 {
                     var fileDtoJson = form["file"];
-                    if (!string.IsNullOrWhiteSpace(fileDtoJson))
-                    {
-                        fileDto = JsonConvert.DeserializeObject<FileDto>(fileDtoJson);
-                    }
-                    else
-                    {
-                        fileDto = new FileDto();
-                    }
+                    fileDto = !string.IsNullOrWhiteSpace(fileDtoJson)
+                        ? JsonConvert.DeserializeObject<FileDto>(fileDtoJson)
+                        : new FileDto();
                 }
 
-                var result = await Mediator.Send(new CreateRequest.Command { requestDto = requestDto });
+                // Send to Mediator with both DTO and optional file
+                var result = await Mediator.Send(new CreateRequest.Command
+                {
+                    RequestDto = requestDto,
+                    FormFile = file,
+                    FileDto = fileDto
+                });
 
                 if (!result.IsSuccess || result?.Value == null)
                     return BadRequest("Couldn't create request");
-
-                if (file != null && fileDto != null)
-                {
-                    fileDto.RecordId = result.Value;
-                    var attachmentResult = await Mediator.Send(new AddOrUpdateRecordAttachments.Command
-                    {
-                        FileDto = fileDto,
-                        FormFile = new List<IFormFile> { file }
-                    });
-                    return HandleResult(attachmentResult);
-                }
 
                 return Ok(new { RequestId = result.Value, Message = "Request created successfully" });
             }
@@ -105,9 +96,9 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
             {
                 return BadRequest($"Invalid JSON format: {ex.Message}");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                return StatusCode(500, "An error occurred while processing the request");
+                return StatusCode(500, $"An error occurred while processing the request: {ex.Message}");
             }
         }
 

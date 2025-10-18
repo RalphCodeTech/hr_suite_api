@@ -1,9 +1,7 @@
 ﻿using Application.Core;
 using Application.DTOs;
-using Application.Interfaces;
 using Domain;
 using MediatR;
-using Microsoft.AspNetCore.Identity;
 using Persistence;
 
 namespace Application.Portal.Calendar

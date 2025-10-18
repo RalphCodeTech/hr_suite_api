@@ -3,6 +3,7 @@ using Application.DTOs;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
+using Utilities;
 
 namespace Application.Portal.Organization
 {
@@ -11,6 +12,7 @@ namespace Application.Portal.Organization
         public class Query : IRequest<Result<EmployeeDetailsDto>>
         {
             public int Id { get; set; }
+            public string UserRole { get; set; }
         }
 
 
@@ -32,17 +34,29 @@ namespace Application.Portal.Organization
                         FirstName = p.FirstName,
                         LastName = p.LastName,
                         Email = p.Email,
-                        Position = p.Position,
+                        Position = p.Position ?? string.Empty,
                         Department = p.Department.Name,
-                        Manager = p.Manager.FirstName == null ? string.Empty : $"{p.Manager.FirstName} {p.Manager.LastName}",
+                        Manager = p.Manager != null ? $"{p.Manager.FirstName} {p.Manager.LastName}" : string.Empty,
                         ContractStartDate = p.ContractStartDate,
                         ProfilePicture = _context.RecordsAttachments
-                                                .Where(a => a.RecordId == p.Id && a.AttachmentTypeId == "Profile")
-                                                .OrderByDescending(a => a.Id)
-                                                .Select(a => a.FileName)
-                                                .FirstOrDefault() ?? string.Empty
+                            .Where(a => a.RecordId == p.Id && a.AttachmentTypeId == "Profile")
+                            .OrderByDescending(a => a.Id)
+                            .Select(a => a.FileName)
+                            .FirstOrDefault() ?? string.Empty,
 
+                        Role = (
+                                from ur in _context.UserRoles
+                                join r in _context.Roles on ur.RoleId equals r.Id
+                                where ur.UserId == p.AppUserId
+                                select r.Name
+                            ).FirstOrDefault() ?? string.Empty,
 
+                        // Only fill sensitive fields if requester is admin
+                        MobileNumber = request.UserRole == SD.Role_Admin ? p.MobileNumber : null,
+                        DateOfBirth = request.UserRole == SD.Role_Admin ? p.DateOfBirth.ToDateTime(TimeOnly.MinValue) : (DateTime?)null,
+                        Salary = (int?)(request.UserRole == SD.Role_Admin ? p.SalaryUSD : default),
+                        AnnualLeaveBalance = request.UserRole == SD.Role_Admin ? p.LeaveBalance : default,
+                        SickLeaveBalance = request.UserRole == SD.Role_Admin ? p.SickBalance : default
                     })
                     .FirstOrDefaultAsync(cancellationToken);
 
