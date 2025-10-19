@@ -205,8 +205,6 @@ namespace Persistence
                         new Sys_MediaType { Id = 3,  Type = "jpeg", MaxSize = 1000, Extension = ".jpeg" },
                         new Sys_MediaType { Id = 4,  Type = "jpg",  MaxSize = 1000, Extension = ".jpg"  },
                         new Sys_MediaType { Id = 5,  Type = "mp4",  MaxSize = 1000, Extension = ".mp4"  },
-
-                        // Added formats
                         new Sys_MediaType { Id = 6,  Type = "gif",  MaxSize = 1000, Extension = ".gif"  },
                         new Sys_MediaType { Id = 7,  Type = "webp", MaxSize = 1000, Extension = ".webp" },
                         new Sys_MediaType { Id = 8,  Type = "mov",  MaxSize = 1000, Extension = ".mov"  },
@@ -274,7 +272,16 @@ namespace Persistence
                         new Sys_AttachmentType {Type = "Feed", Dimensions = null, ThumbnailDimensions = null},
                         new Sys_AttachmentType {Type = "Profile", Dimensions = null, ThumbnailDimensions = null},
                         new Sys_AttachmentType {Type = "Handbook", Dimensions = null, ThumbnailDimensions = null},
-                        new Sys_AttachmentType {Type = "Procedures", Dimensions = null, ThumbnailDimensions = null}
+                        new Sys_AttachmentType {Type = "Procedure", Dimensions = null, ThumbnailDimensions = null},
+                        new Sys_AttachmentType {Type = "CV", Dimensions = null, ThumbnailDimensions = null},
+                        new Sys_AttachmentType {Type = "JobDescription", Dimensions = null, ThumbnailDimensions = null},
+                        new Sys_AttachmentType {Type = "Boost", Dimensions = null, ThumbnailDimensions = null},
+                        new Sys_AttachmentType {Type = "Degrees", Dimensions = null, ThumbnailDimensions = null},
+                        new Sys_AttachmentType {Type = "Certificates", Dimensions = null, ThumbnailDimensions = null},
+                        new Sys_AttachmentType {Type = "ID", Dimensions = null, ThumbnailDimensions = null},
+                        new Sys_AttachmentType {Type = "Passport", Dimensions = null, ThumbnailDimensions = null},
+                        new Sys_AttachmentType {Type = "Agreement", Dimensions = null, ThumbnailDimensions = null},
+                        new Sys_AttachmentType {Type = "NDA", Dimensions = null, ThumbnailDimensions = null},
                     ];
 
                     context.Sys_AttachmentTypes.AddRange(attachmentTypes);
