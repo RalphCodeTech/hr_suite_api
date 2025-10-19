@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Utilities;
+using static Utilities.SD;
 
 namespace Persistence.Helpers
 {
@@ -17,6 +18,18 @@ namespace Persistence.Helpers
 
         public static bool UsesOriginalFileName(string attachmentType) =>
             StaticNameTypes.Contains(attachmentType);
+
+        private static readonly HashSet<AttachmentTypes> skipTypes =
+        [
+            AttachmentTypes.Boost,
+            AttachmentTypes.Agreement,
+            AttachmentTypes.NDA,
+            AttachmentTypes.Certificates,
+            AttachmentTypes.Degrees
+        ];
+
+        public static bool ShouldFetchExisting(AttachmentTypes attachmentType) =>
+            !skipTypes.Contains(attachmentType);
     }
 
 }

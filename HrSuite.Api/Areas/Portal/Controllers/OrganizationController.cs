@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 using Utilities;
+using static Utilities.SD;
 
 namespace HrSuite.Api.Areas.Portal.Controllers
 {
@@ -117,5 +118,47 @@ namespace HrSuite.Api.Areas.Portal.Controllers
             return HandleResult(result);
         }
 
+        [AllowAnonymous]
+        [HttpGet("{id}/documents")]
+        public async Task<IActionResult> GetEmployeeDocuments(int id)
+        {
+            return HandleResult(await Mediator.Send(new GetEmployeeDocuments.Query { Id = id }));
+        }
+        [AllowAnonymous]
+        [HttpPost("{id}/documents")]
+        public async Task<IActionResult> UploadEmployeeDocuments(int id)
+        {
+            try
+            {
+                var form = await Request.ReadFormAsync();
+
+                IFormFile? file = form.Files?.FirstOrDefault();
+                if (file == null || file.Length == 0)
+                    return BadRequest("File is required");
+
+                var fileTypeString = form["fileType"];
+                if (string.IsNullOrWhiteSpace(fileTypeString))
+                    return BadRequest("File type is required");
+
+                if (!int.TryParse(fileTypeString, out int fileTypeValue))
+                    return BadRequest("Invalid file type format");
+
+                var FileName = form["fileName"];
+
+                var result = await Mediator.Send(new UploadEmployeeDocuments.Command
+                {
+                    EmployeeId = id,
+                    FileName = FileName,
+                    File = file,
+                    FileType = (AttachmentTypes)fileTypeValue
+                });
+
+                return HandleResult(result);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"An error occurred while uploading the document: {ex.Message}");
+            }
+        }
     }
 }

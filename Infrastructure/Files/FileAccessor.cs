@@ -49,6 +49,7 @@ namespace Infrastructure.Files
                     {
                         RecordId = uploadRecordAttachments.RecordId,
                         FileURL = fileStatus.Url,
+                        DocumentName = uploadRecordAttachments.DocumentName,
                         ThumbnailURL = fileStatus.ThumbnailUrl,
                         FilePath = fileStatus.Path,
                         FileName = fileStatus.Name,

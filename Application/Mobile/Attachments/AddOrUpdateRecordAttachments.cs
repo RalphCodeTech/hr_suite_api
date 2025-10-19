@@ -13,6 +13,7 @@ namespace Application.Mobile.Attachments
         public class Command : IRequest<Result<FileDto>>
         {
             public List<IFormFile> FormFile { get; set; }
+            public string? DocumentName { get; set; }
             public FileDto FileDto { get; set; }
         }
 
@@ -39,6 +40,7 @@ namespace Application.Mobile.Attachments
                     var uploadAttachments = new UploadRecordAttachments()
                     {
                         Id = request.FileDto.Id,
+                        DocumentName = request.DocumentName ?? null,
                         AttachmentType = request.FileDto.AttachmentType,
                         RecordId = request.FileDto.RecordId,
                         RecordTypeId = request.FileDto.RecordTypeId,

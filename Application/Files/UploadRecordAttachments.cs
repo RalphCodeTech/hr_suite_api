@@ -17,6 +17,7 @@ namespace Application.Files
         public int RecordTypeId { get; set; }
         public int RecordId { get; set; }
         public string MediaType { get; set; }
+        public string DocumentName { get; set; }
 
         public List<IFormFile> FormFiles { get; set; }
 
