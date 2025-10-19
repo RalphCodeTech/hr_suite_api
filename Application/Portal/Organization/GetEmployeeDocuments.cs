@@ -5,6 +5,7 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 using System.Linq;
+using Utilities;
 using static Utilities.SD;
 
 namespace Application.Portal.Organization
@@ -14,6 +15,8 @@ namespace Application.Portal.Organization
         public class Query : IRequest<Result<List<EmployeeDocumentsDto>>>
         {
             public int Id { get; set; }
+            public int RequestorId { get; set; }
+            public string Role { get; set; }
         }
 
         public class Handler : IRequestHandler<Query, Result<List<EmployeeDocumentsDto>>>
@@ -27,10 +30,15 @@ namespace Application.Portal.Organization
 
             public async Task<Result<List<EmployeeDocumentsDto>>> Handle(Query request, CancellationToken cancellationToken)
             {
+                if (!(request.Role == SD.Role_Admin || request.RequestorId == request.Id))
+                {
+                    return Result<List<EmployeeDocumentsDto>>.Failure("Can't access this information");
+                }
+
                 var validTypes = OrderedAttachmentTypes[Array.IndexOf(OrderedAttachmentTypes, "CV")..(Array.IndexOf(OrderedAttachmentTypes, "NDA") + 1)].ToList();
 
                 var attachments = await _context.RecordsAttachments
-                    .Where(r => validTypes.Contains(r.AttachmentTypeId))
+                    .Where(r => validTypes.Contains(r.AttachmentTypeId) && r.RecordId == request.Id)
                     .Select(r => new EmployeeDocumentsDto
                     {
                         Document = r.FileName,
