@@ -200,11 +200,23 @@ namespace Persistence
 
                     List<Sys_MediaType> mediaTypes =
                     [
-                        new Sys_MediaType {Id = 1, Type = "pdf", MaxSize = 1000, Extension = ".pdf"},
-                        new Sys_MediaType {Id = 2, Type = "png", MaxSize = 1000, Extension = ".png"},
-                        new Sys_MediaType {Id = 3, Type = "jpeg", MaxSize = 1000, Extension = ".jpeg"},
-                        new Sys_MediaType {Id = 4, Type = "jpg", MaxSize = 1000, Extension = ".jpg"},
-                        new Sys_MediaType {Id = 5, Type = "mp4", MaxSize = 1000, Extension = ".mp4"}
+                        new Sys_MediaType { Id = 1,  Type = "pdf",  MaxSize = 1000, Extension = ".pdf"  },
+                        new Sys_MediaType { Id = 2,  Type = "png",  MaxSize = 1000, Extension = ".png"  },
+                        new Sys_MediaType { Id = 3,  Type = "jpeg", MaxSize = 1000, Extension = ".jpeg" },
+                        new Sys_MediaType { Id = 4,  Type = "jpg",  MaxSize = 1000, Extension = ".jpg"  },
+                        new Sys_MediaType { Id = 5,  Type = "mp4",  MaxSize = 1000, Extension = ".mp4"  },
+
+                        // Added formats
+                        new Sys_MediaType { Id = 6,  Type = "gif",  MaxSize = 1000, Extension = ".gif"  },
+                        new Sys_MediaType { Id = 7,  Type = "webp", MaxSize = 1000, Extension = ".webp" },
+                        new Sys_MediaType { Id = 8,  Type = "mov",  MaxSize = 1000, Extension = ".mov"  },
+                        new Sys_MediaType { Id = 9,  Type = "avi",  MaxSize = 1000, Extension = ".avi"  },
+                        new Sys_MediaType { Id = 10, Type = "mkv",  MaxSize = 1000, Extension = ".mkv"  },
+                        new Sys_MediaType { Id = 11, Type = "webm", MaxSize = 1000, Extension = ".webm" },
+                        new Sys_MediaType { Id = 12, Type = "docx", MaxSize = 1000, Extension = ".docx" },
+                        new Sys_MediaType { Id = 13, Type = "xlsx", MaxSize = 1000, Extension = ".xlsx" },
+                        new Sys_MediaType { Id = 14, Type = "pptx", MaxSize = 1000, Extension = ".pptx" },
+                        new Sys_MediaType { Id = 15, Type = "txt",  MaxSize = 1000, Extension = ".txt"  }
                     ];
 
                     context.Sys_MediaTypes.AddRange(mediaTypes);

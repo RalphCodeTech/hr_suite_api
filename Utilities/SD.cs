@@ -49,15 +49,33 @@
             Procedure = 3,
             Feed = 4,
             Profile = 5,
+            CV = 6,
+            JobDescription = 7,
+            Boost = 8,
+            Degrees = 9,
+            Certificates = 10,
+            ID = 11,
+            Passport = 12,
+            Agreement = 13,
+            NDA = 14
         }
-
         public enum MediaTypes
         {
             pdf = 1,
             png = 2,
             jpeg = 3,
-            jpg = 4
-            
+            jpg = 4,
+            mp4 = 5,
+            gif = 6,
+            webp = 7,
+            mov = 8,
+            avi = 9,
+            mkv = 10,
+            webm = 11,
+            docx = 12,
+            xlsx = 13,
+            pptx = 14,
+            txt = 15
         }
     }
 }

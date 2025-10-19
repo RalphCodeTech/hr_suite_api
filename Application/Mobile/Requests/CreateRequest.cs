@@ -51,10 +51,9 @@ namespace Application.Mobile.Requests
                     }
 
 
-                    var fcmtoken = await _context.NotificationTokens
+                    var managerToken = await _context.NotificationTokens
                         .Where(nt => nt.ProfileId == profile.ManagerId)
-                        .Select(nt => nt.FcmToken)
-                        .FirstOrDefaultAsync( cancellationToken);
+                        .FirstOrDefaultAsync(cancellationToken);
 
                     if (request.RequestDto.RequestTypeId == (int)SD.RequestTypes.WorkFromHome)
                     {
@@ -161,9 +160,26 @@ namespace Application.Mobile.Requests
 
                     await transaction.CommitAsync(cancellationToken);
 
-                    if(fcmtoken != null && profile != null)
+                    if (managerToken != null && profile != null)
                     {
-                        await _fcmService.SendNotificationAsync(fcmtoken, "New Request", $"You have received a request from {profile.FirstName} {profile.LastName}");
+                        var data = new NotificationData
+                        {
+                            Type = "request",
+                            Id = newRequest.Id.ToString()
+                        };
+
+                        var notificationSent = await _fcmService.SendNotificationAsync(
+                            managerToken.FcmToken,
+                            "New Request",
+                            $"You have received a request from {profile.FirstName} {profile.LastName}",
+                            data
+                        );
+
+                        if (!notificationSent)
+                        {
+                            _context.NotificationTokens.Remove(managerToken);
+                            await _context.SaveChangesAsync(cancellationToken);
+                        }
                     }
 
                     return Result<int>.Success(newRequest.Id);
