@@ -122,8 +122,16 @@ namespace HrSuite.Api.Areas.Portal.Controllers
         [HttpGet("{id}/documents")]
         public async Task<IActionResult> GetEmployeeDocuments(int id)
         {
-            return HandleResult(await Mediator.Send(new GetEmployeeDocuments.Query { Id = id }));
+            return HandleResult(await Mediator.Send(new GetEmployeeDocuments.Query { Id = id, RequestorId = int.Parse(ProfileId), Role = Role }));
         }
+
+        [Authorize(Roles = Role_Admin)]
+        [HttpPost("documents/delete")]
+        public async Task<IActionResult> DeleteEmployeeDocument(string FileName)
+        {
+            return HandleResult(await Mediator.Send(new DeleteEmployeeDocument.Command { FileName = FileName }));
+        }
+
         [AllowAnonymous]
         [HttpPost("{id}/documents")]
         public async Task<IActionResult> UploadEmployeeDocuments(int id)
