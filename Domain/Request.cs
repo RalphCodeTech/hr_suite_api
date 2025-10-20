@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Domain
 {
@@ -28,11 +23,14 @@ namespace Domain
         public DateTime? ManagerResponseDate { get; set; }
         public DateTime CreatedDate { get; set; } = DateTime.Now;
         public string? Notes { get; set; }
+        public string? ManagerNotes { get; set; }
         public string? HrNotes { get; set; }
         public int RequestTypeId { get; set; }
         public Sys_RequestType RequestType { get; set; }
         public bool IsFromHalfDay { get; set; }
+        public bool? IsFromAM { get; set; }
         public bool IsToHalfDay { get; set; }
+        public bool? IsToAM { get; set; }
         public bool IsRecurrent { get; set; }
         public ICollection<RequestRecurrenceDay> RequestRecurrenceDays { get; set; }
 

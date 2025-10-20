@@ -77,7 +77,7 @@ namespace Application.Mobile.Requests
 
 
                     ExistingRequest.ManagerStatusId = request.RequestDto.IsApproved ? (int)SD.RequestStatus.Accepted : (int)SD.RequestStatus.Rejected;
-                    ExistingRequest.Notes = request.RequestDto.Comment;
+                    ExistingRequest.ManagerNotes = request.RequestDto.Comment;
 
 
                     _context.Requests.Update(ExistingRequest);

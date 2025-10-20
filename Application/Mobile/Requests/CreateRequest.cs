@@ -132,10 +132,11 @@ namespace Application.Mobile.Requests
                         HrResponseDate = request.RequestDto.HrResponseDate,
                         ManagerResponseDate = request.RequestDto.ManagerResponseDate,
                         Notes = request.RequestDto.Notes,
-                        HrNotes = request.RequestDto.HrNotes,
                         RequestTypeId = request.RequestDto.RequestTypeId,
                         IsFromHalfDay = request.RequestDto.IsFromHalfDay,
+                        IsFromAM = request.RequestDto.IsFromHalfDay == true ? request.RequestDto.IsFromAM : null,
                         IsToHalfDay = request.RequestDto.IsToHalfDay,
+                        IsToAM = request.RequestDto.IsToHalfDay == true ? request.RequestDto.IsToAM : null
                     };
 
                     _context.Requests.Add(newRequest);

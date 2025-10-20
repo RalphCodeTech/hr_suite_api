@@ -456,14 +456,23 @@ namespace Persistence.Migrations
                     b.Property<int>("HrStatusId")
                         .HasColumnType("int");
 
+                    b.Property<bool?>("IsFromAM")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsFromHalfDay")
                         .HasColumnType("bit");
 
                     b.Property<bool>("IsRecurrent")
                         .HasColumnType("bit");
 
+                    b.Property<bool?>("IsToAM")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsToHalfDay")
                         .HasColumnType("bit");
+
+                    b.Property<string>("ManagerNotes")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("ManagerResponseDate")
                         .HasColumnType("datetime2");

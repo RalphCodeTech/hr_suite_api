@@ -65,10 +65,10 @@ namespace Application.Mobile.Reports
                 // Rejection reasons
                 var rejectionReasons = allRequests
                     .Where(r => r.ManagerStatusId == (int)RequestStatus.Rejected || r.HrStatusId == (int)RequestStatus.Rejected)
-                    .GroupBy(r => new { r.Notes, r.HrNotes })
+                    .GroupBy(r => new { r.ManagerNotes, r.HrNotes })
                     .Select(g => new RejectionReasonDto
                     {
-                        Reason = $"{(string.IsNullOrEmpty(g.Key.Notes) ? "" : $"Manager: {g.Key.Notes}")}{(!string.IsNullOrEmpty(g.Key.Notes) && !string.IsNullOrEmpty(g.Key.HrNotes) ? " | " : "")}{(string.IsNullOrEmpty(g.Key.HrNotes) ? "" : $"HR: {g.Key.HrNotes}")}".Trim(),
+                        Reason = $"{(string.IsNullOrEmpty(g.Key.ManagerNotes) ? "" : $"Manager: {g.Key.ManagerNotes}")}{(!string.IsNullOrEmpty(g.Key.ManagerNotes) && !string.IsNullOrEmpty(g.Key.HrNotes) ? " | " : "")}{(string.IsNullOrEmpty(g.Key.HrNotes) ? "" : $"HR: {g.Key.HrNotes}")}".Trim(),
                         Count = g.Count()
                     })
                     .Where(r => !string.IsNullOrEmpty(r.Reason))
@@ -77,7 +77,7 @@ namespace Application.Mobile.Reports
                 // Add unknown reason if there are any empty ones
                 var unknownCount = allRequests
                     .Count(r => (r.ManagerStatusId == (int)RequestStatus.Rejected || r.HrStatusId == (int)RequestStatus.Rejected)
-                            && string.IsNullOrEmpty(r.Notes) && string.IsNullOrEmpty(r.HrNotes));
+                            && string.IsNullOrEmpty(r.ManagerNotes) && string.IsNullOrEmpty(r.HrNotes));
 
                 if (unknownCount > 0)
                 {

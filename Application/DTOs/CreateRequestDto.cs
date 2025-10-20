@@ -12,9 +12,10 @@
         public DateTime HrResponseDate { get; set; }
         public DateTime ManagerResponseDate { get; set; }
         public string? Notes { get; set; }
-        public string? HrNotes { get; set; }
         public int RequestTypeId { get; set; }
         public bool IsFromHalfDay { get; set; }
+        public bool? IsFromAM { get; set; }
         public bool IsToHalfDay { get; set; }
+        public bool? IsToAM { get; set; }
     }
 }

@@ -54,6 +54,8 @@ namespace Application.Mobile.Requests
                         RequestName = x.RequestType.Name,
                         FromDate = x.FromDate,
                         ToDate = x.ToDate,
+                        IsFromAM = x.IsFromAM,
+                        IsToAM = x.IsToAM,
                         ManagerStatus = x.ManagerStatus.Name,
                         HrStatus = x.HrStatus.Name,
                         TotalDays = x.TotalDays,

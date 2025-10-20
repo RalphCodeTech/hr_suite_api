@@ -10,7 +10,9 @@ namespace Application.DTOs
         public int Id { get; set; }
         public string? RequestName { get; set; }
         public DateTime FromDate { get; set; }
+        public bool? IsFromAM { get; set; }
         public DateTime ToDate { get; set; }
+        public bool? IsToAM { get; set; }
         public string ManagerStatus { get; set; }
         public string HrStatus { get; set; }
         public DateTime CreatedDate { get; set; }
@@ -41,6 +43,7 @@ namespace Application.DTOs
         public DateTime? HrResponseDate { get; set; }
         public DateTime? ManagerResponseDate { get; set; }
         public string? Notes { get; set; }
+        public string? ManagerNotes { get; set; }
         public string? HrNotes { get; set; }
         public string DocumentUrl { get; set; }
     }
