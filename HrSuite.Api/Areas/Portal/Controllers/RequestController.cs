@@ -1,5 +1,4 @@
 using Application.DTOs;
-using Application.Mobile.Attachments;
 using Application.Mobile.Requests;
 using Application.Portal.Accounts;
 using Application.Portal.Requests;
@@ -7,10 +6,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using Utilities;
+using GetAllRequests = Application.Portal.Requests.GetAllRequests;
 using GetMyRequests = Application.Portal.Requests.GetMyRequests;
 using GetRequestById = Application.Portal.Requests.GetRequestById;
 using GetTeamRequests = Application.Portal.Requests.GetTeamRequests;
-using GetUserLeaves = Application.Portal.Requests.GetUserLeaves;
+using UpdateRequest = Application.Portal.Requests.UpdateRequest;
 
 namespace HrSuite.Api.Areas.Portal.Controllers
 {
@@ -30,11 +30,11 @@ namespace HrSuite.Api.Areas.Portal.Controllers
             return HandleResult(await Mediator.Send(new GetTeamRequests.Query { Id = UserId, Role = Role }));
         }
 
-        [AllowAnonymous]
+        [Authorize(Roles = SD.Role_Admin)]
         [HttpGet("allrequests")]
         public async Task<IActionResult> GetAllRequests()
         {
-            return HandleResult(await Mediator.Send(new GetTeamRequests.Query { Id = UserId, Role = Role }));
+            return HandleResult(await Mediator.Send(new GetAllRequests.Query { }));
         }
 
         [AllowAnonymous]
@@ -49,6 +49,13 @@ namespace HrSuite.Api.Areas.Portal.Controllers
         public async Task<IActionResult> GetLeaveBalance()
         {
             return HandleResult(await Mediator.Send(new GetUserBalances.Query { Id = UserId }));
+        }
+
+        [Authorize]
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteRequest(int id)
+        {
+            return HandleResult(await Mediator.Send(new Application.Portal.Requests.DeleteRequest.Command { Id = id, UserId = UserId, Role = Role }));
         }
 
         [HttpPost("update")]
@@ -107,13 +114,6 @@ namespace HrSuite.Api.Areas.Portal.Controllers
             {
                 return StatusCode(500, $"An error occurred while processing the request: {ex.Message}");
             }
-        }
-
-
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteRequest(int id)
-        {
-            return BadRequest("Delete functionality not yet implemented");
         }
     }
 }

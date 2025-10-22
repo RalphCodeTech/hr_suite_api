@@ -24,6 +24,13 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
             return HandleResult(await Mediator.Send(new GetTeamRequests.Query { Id = UserId, Role = Role}));
         }
 
+        [Authorize(Roles = SD.Role_Admin)]
+        [HttpGet("allrequests")]
+        public async Task<IActionResult> GetAllRequests()
+        {
+            return HandleResult(await Mediator.Send(new GetAllRequests.Query { }));
+        }
+
         [AllowAnonymous]
         [HttpGet("id")]
         public async Task<IActionResult> GetRequestById(int id)
@@ -48,6 +55,13 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
         public async Task<IActionResult> UpdateRequest(UpdateRequestDto dto)
         {
             return HandleResult(await Mediator.Send(new UpdateRequest.Command { RequestDto = dto, UserId = UserId, Role = Role }));
+        }
+
+        [Authorize]
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteRequest(int id) 
+        {
+            return HandleResult(await Mediator.Send(new DeleteRequest.Command { UserId = UserId, Role = Role }));
         }
 
         [AllowAnonymous]
