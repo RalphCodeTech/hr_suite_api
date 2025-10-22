@@ -44,6 +44,12 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
             return HandleResult(await Mediator.Send(new GetAccountDetails.Query { Id = UserId }));
         }
 
+        [HttpPost("reset-password")]
+        public async Task<IActionResult> ResetPasswordWithOtp(ResetPasswordDto request)
+        {
+            return HandleResult(await Mediator.Send(new ResetPassword.Command { RequestDto = request }));
+        }
+
         [AllowAnonymous]
         [HttpPost("update-profile-image")]
         public async Task<IActionResult> UpdateProfileImage()

@@ -113,19 +113,7 @@ namespace HrSuite.Api.Areas.Portal.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteRequest(int id)
         {
-            // Implement delete logic if needed
             return BadRequest("Delete functionality not yet implemented");
-        }
-
-        private string GetUserRole()
-        {
-            if (User != null)
-            {
-                var roleClaim = User.Claims.FirstOrDefault(c => c.Type == "role");
-                if (roleClaim != null)
-                    return roleClaim.Value;
-            }
-            return "Member";
         }
     }
 }

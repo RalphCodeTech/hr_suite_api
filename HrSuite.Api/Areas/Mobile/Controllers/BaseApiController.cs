@@ -62,6 +62,22 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
                 return null;
             }
         }
+        public string ProfileId
+        {
+            get
+            {
+                if (User != null)
+                {
+
+                    var userProfileId = User.Claims.FirstOrDefault(c => c.Type == "profileId");
+
+                    if (userProfileId != null)
+                        return userProfileId.Value;
+                }
+
+                return null;
+            }
+        }
 
         protected IMediator Mediator => _mediator ??=
             HttpContext.RequestServices.GetService<IMediator>();

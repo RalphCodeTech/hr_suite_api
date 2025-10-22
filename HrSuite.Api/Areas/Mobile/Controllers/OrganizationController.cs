@@ -22,5 +22,12 @@ namespace HrSuite.Api.Areas.Mobile.Controllers
         {
             return HandleResult(await Mediator.Send(new GetEmployeeDetails.Query { Id = id }));
         }
+
+        [AllowAnonymous]
+        [HttpGet("{id}/documents")]
+        public async Task<IActionResult> GetEmployeeDocuments(int id)
+        {
+            return HandleResult(await Mediator.Send(new GetEmployeeDocuments.Query { Id = id, RequestorId = int.Parse(ProfileId), Role = Role }));
+        }
     }
 }

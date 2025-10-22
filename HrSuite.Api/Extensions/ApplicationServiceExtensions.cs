@@ -8,6 +8,7 @@ using Persistence;
 using Application.WeatherForecast;
 using Application.Abstraction;
 using Infrastructure.Firebase.Notifications;
+using Infrastructure.Mail;
 namespace HrSuite.Api.Extensions
 {
     public static class ApplicationServiceExtensions
@@ -91,6 +92,13 @@ namespace HrSuite.Api.Extensions
             services.AddScoped<IUserAccessor, UserAccessor>();
             services.AddScoped<IFileAccessor, FileAccessor>();
             services.AddHttpClient<IFcmService, FcmService>();
+
+            // Register mail service
+            var emailConfig = config
+                .GetSection("MailConfiguration")
+                .Get<MailConfiguration>();
+            services.AddSingleton(emailConfig);
+            services.AddScoped<IMailService, MailService>();
 
             //services.AddLocalization(options => options.ResourcesPath = "Resources");
 

@@ -3,11 +3,13 @@ using Application.Mobile.Accounts;
 using Application.Mobile.Attachments;
 using Application.Portal.Accounts;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 using GetAccountDetails = Application.Portal.Accounts.GetAccountDetails;
 using GetUserBalances = Application.Portal.Accounts.GetUserBalances;
+using ResetPassword = Application.Portal.Accounts.ResetPassword;
 using SignIn = Application.Portal.Accounts.SignIn;
 
 namespace HrSuite.Api.Areas.Portal.Controllers
@@ -47,6 +49,13 @@ namespace HrSuite.Api.Areas.Portal.Controllers
         public async Task<IActionResult> Account()
         {
             return HandleResult(await Mediator.Send(new GetAccountDetails.Query { Id = UserId }));
+        }
+
+
+        [HttpPost("reset-password")]
+        public async Task<IActionResult> ResetPasswordWithOtp(ResetPasswordDto request)
+        {
+            return HandleResult(await Mediator.Send(new ResetPassword.Command { RequestDto = request }));
         }
 
         [AllowAnonymous]
