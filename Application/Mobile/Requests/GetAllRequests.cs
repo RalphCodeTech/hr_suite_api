@@ -1,6 +1,7 @@
 ﻿using Application.Core;
 using Application.DTOs;
 using MediatR;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 using Utilities;
@@ -25,7 +26,12 @@ namespace Application.Mobile.Requests
 
             public async Task<Result<List<TeamRequestsDto>>> Handle(Query request, CancellationToken cancellationToken)
             {
-                bool isAdmin = request.Role == SD.Role_Admin;
+                bool canView = request.Role == SD.Role_Admin || request.Role == SD.Role_CEO;
+
+                if (!canView)
+                {
+                    return Result<List<TeamRequestsDto>>.Failure("You cannot view this list");
+                }
 
                 var query = _context.Requests
                 .Include(x => x.RequestType)

@@ -30,7 +30,7 @@ namespace Application.Portal.Organization
 
             public async Task<Result<List<EmployeeDocumentsDto>>> Handle(Query request, CancellationToken cancellationToken)
             {
-                if (!(request.Role == SD.Role_Admin || request.RequestorId == request.Id))
+                if (!(request.Role == SD.Role_Admin || request.Role == SD.Role_CEO || request.RequestorId == request.Id))
                 {
                     return Result<List<EmployeeDocumentsDto>>.Failure("Can't access this information");
                 }

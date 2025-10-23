@@ -25,7 +25,12 @@ namespace Application.Portal.Requests
 
             public async Task<Result<List<TeamRequestsDto>>> Handle(Query request, CancellationToken cancellationToken)
             {
-                bool isAdmin = request.Role == SD.Role_Admin;
+                bool canView = request.Role == SD.Role_Admin || request.Role == SD.Role_CEO;
+
+                if (!canView)
+                {
+                    return Result<List<TeamRequestsDto>>.Failure("You cannot view this list");
+                }
 
                 var query = _context.Requests
                 .Include(x => x.RequestType)

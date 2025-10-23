@@ -3,11 +3,12 @@
     public static class SD
     {
 
+        public const string Role_CEO = "CEO";
         public const string Role_Admin = "Admin";
         public const string Role_Manager = "Manager";
         public const string Role_Member = "Member";
 
-        public static string[] Roles = new string[] { Role_Admin, Role_Manager, Role_Member };
+        public static string[] Roles = new string[] { Role_Admin, Role_Manager, Role_Member, Role_CEO };
 
         public enum RequestStatus
         {

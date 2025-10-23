@@ -52,11 +52,11 @@ namespace Application.Portal.Organization
                             ).FirstOrDefault() ?? string.Empty,
 
                         // Only fill sensitive fields if requester is admin
-                        MobileNumber = request.UserRole == SD.Role_Admin ? p.MobileNumber : null,
-                        DateOfBirth = request.UserRole == SD.Role_Admin ? p.DateOfBirth.ToDateTime(TimeOnly.MinValue) : (DateTime?)null,
-                        Salary = (int?)(request.UserRole == SD.Role_Admin ? p.SalaryUSD : default),
-                        AnnualLeaveBalance = request.UserRole == SD.Role_Admin ? p.LeaveBalance : default,
-                        SickLeaveBalance = request.UserRole == SD.Role_Admin ? p.SickBalance : default
+                        MobileNumber = request.UserRole == SD.Role_Admin || request.UserRole == SD.Role_CEO ? p.MobileNumber : null,
+                        DateOfBirth = request.UserRole == SD.Role_Admin || request.UserRole == SD.Role_CEO ? p.DateOfBirth.ToDateTime(TimeOnly.MinValue) : (DateTime?)null,
+                        Salary = (int?)(request.UserRole == SD.Role_Admin || request.UserRole == SD.Role_CEO ? p.SalaryUSD : default),
+                        AnnualLeaveBalance = request.UserRole == SD.Role_Admin || request.UserRole == SD.Role_CEO ? p.LeaveBalance : default,
+                        SickLeaveBalance = request.UserRole == SD.Role_Admin || request.UserRole == SD.Role_CEO ? p.SickBalance : default
                     })
                     .FirstOrDefaultAsync(cancellationToken);
 
